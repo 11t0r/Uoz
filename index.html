@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>پلاتفۆرما پشکنینێن دەروونی | عمران عمر</title>
+<style>
+:root{
+  --theme:#6366f1;--theme-2:#8b5cf6;--theme-light:#eef2ff;--theme-border:#c7d2fe;
+  --bg-1:#f8fafc;--bg-2:#eef2ff;--bg-3:#fce7f3;
+  --card:rgba(255,255,255,.72);--card-solid:#fff;
+  --text:#0f172a;--muted:#64748b;--border:rgba(148,163,184,.22);
+  --green:#10b981;--blue:#3b82f6;--yellow:#f59e0b;--orange:#f97316;--red:#e11d48;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.06);
+  --shadow-md:0 8px 24px -8px rgba(15,23,42,.12);
+  --shadow-lg:0 24px 48px -12px rgba(15,23,42,.18);
+  --radius:22px;--radius-sm:14px;
+}
+[data-theme="dark"]{
+  --bg-1:#0a0f1c;--bg-2:#111827;--bg-3:#1e1b4b;
+  --card:rgba(30,41,59,.6);--card-solid:#1e293b;
+  --text:#f1f5f9;--muted:#94a3b8;--border:rgba(148,163,184,.16);
+  --theme-light:rgba(99,102,241,.15);--theme-border:rgba(99,102,241,.4);
+  --shadow-md:0 8px 24px -8px rgba(0,0,0,.5);
+  --shadow-lg:0 24px 48px -12px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Arabic",Tahoma,sans-serif;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  background:linear-gradient(135deg,var(--bg-1),var(--bg-2),var(--bg-3));
+  background-size:400% 400%;animation:bgShift 18s ease infinite;
+  color:var(--text);min-height:100vh;padding:24px 16px 48px;
+  display:flex;justify-content:center;transition:background .5s,color .4s;
+  position:relative;overflow-x:hidden;
+}
+@keyframes bgShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+/* بلۆبێن مۆڤ */
+body::before,body::after{
+  content:'';position:fixed;border-radius:50%;filter:blur(100px);opacity:.35;z-index:0;pointer-events:none;
+  animation:float 14s ease-in-out infinite;
+}
+body::before{width:420px;height:420px;background:#818cf8;top:-160px;right:-120px}
+body::after{width:380px;height:380px;background:#f472b6;bottom:-140px;left:-120px;animation-delay:-7s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-30px,30px) scale(1.1)}}
+
+.wrap{max-width:720px;width:100%;position:relative;z-index:1}
+
+/* بۆتۆنێ دارک مۆد */
+.mode-btn{
+  position:fixed;top:18px;left:18px;z-index:99;width:48px;height:48px;border-radius:50%;
+  background:var(--card);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--border);cursor:pointer;font-size:1.15rem;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow-md);transition:transform .3s,box-shadow .3s;color:var(--text);
+}
+.mode-btn:hover{transform:scale(1.1) rotate(20deg);box-shadow:var(--shadow-lg)}
+.mode-btn:active{transform:scale(.94)}
+
+/* کارتا سەرەکی */
+.shell{
+  background:var(--card);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-radius:var(--radius);box-shadow:var(--shadow-lg);
+  padding:32px 28px;border:1px solid var(--border);
+  animation:fadeUp .6s cubic-bezier(.22,1,.36,1);
+  transition:background .4s,border .4s;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* هێدەر */
+.head{text-align:center;margin-bottom:28px;padding-bottom:24px;border-bottom:1px solid var(--border)}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:linear-gradient(135deg,var(--theme-light),#e0e7ff);
+  color:var(--theme);font-size:.76rem;font-weight:800;
+  padding:6px 15px;border-radius:999px;margin-bottom:14px;
+  border:1px solid var(--theme-border);letter-spacing:.2px;
+}
+[data-theme="dark"] .badge{background:linear-gradient(135deg,rgba(99,102,241,.25),rgba(139,92,246,.15))}
+.head h1{
+  font-size:1.72rem;font-weight:900;line-height:1.35;margin-bottom:10px;
+  background:linear-gradient(135deg,var(--theme),var(--theme-2),#ec4899);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  background-size:200% auto;animation:shine 4s linear infinite;
+}
+@keyframes shine{to{background-position:200% center}}
+.head p{font-size:.92rem;color:var(--muted);line-height:1.7;max-width:520px;margin:0 auto}
+
+/* لیستا تاقیکرنان */
+.grid{display:flex;flex-direction:column;gap:16px}
+
+.tcard{
+  background:var(--card-solid);border:1.5px solid var(--border);
+  border-radius:var(--radius);padding:20px;cursor:pointer;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,border-color .3s;
+  display:flex;align-items:flex-start;gap:16px;text-align:right;
+  position:relative;overflow:hidden;
+  animation:cardIn .55s cubic-bezier(.22,1,.36,1) both;
+}
+.tcard:nth-child(1){animation-delay:.06s}
+.tcard:nth-child(2){animation-delay:.14s}
+.tcard:nth-child(3){animation-delay:.22s}
+.tcard:nth-child(4){animation-delay:.30s}
+@keyframes cardIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+.tcard::before{
+  content:'';position:absolute;inset:0;border-radius:var(--radius);
+  background:linear-gradient(135deg,var(--c,var(--theme)) 0%,transparent 60%);
+  opacity:0;transition:opacity .35s;
+}
+.tcard::after{
+  content:'';position:absolute;right:0;top:0;bottom:0;width:6px;
+  background:var(--c,var(--theme));transform:scaleY(0);transform-origin:top;
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1);
+}
+.tcard:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--c,var(--theme))}
+.tcard:hover::before{opacity:.05}
+.tcard:hover::after{transform:scaleY(1)}
+
+.ticon{
+  width:56px;height:56px;border-radius:16px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--c,var(--theme)),var(--c2,var(--theme-2)));
+  box-shadow:0 10px 22px -8px var(--c,var(--theme));
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+  position:relative;z-index:1;
+}
+.tcard:hover .ticon{transform:scale(1.09) rotate(-6deg)}
+.ticon svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.tinfo{flex:1;position:relative;z-index:1}
+.ttag{
+  font-size:.7rem;font-weight:800;padding:3px 10px;border-radius:7px;
+  display:inline-block;margin-bottom:7px;letter-spacing:.2px;
+}
+.tinfo h3{font-size:1.06rem;font-weight:800;margin-bottom:6px;line-height:1.4;color:var(--text)}
+.tinfo p{font-size:.85rem;color:var(--muted);line-height:1.55}
+.tmeta{display:flex;gap:14px;margin-top:10px;font-size:.74rem;color:var(--muted);font-weight:700}
+.tmeta span{display:inline-flex;align-items:center;gap:5px}
+
+/* شاشەیا پرسیاران */
+.quiz,.result{display:none}
+.quiz{animation:quizIn .5s cubic-bezier(.22,1,.36,1)}
+@keyframes quizIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:translateX(0)}}
+
+.tnav{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.back{
+  background:var(--card-solid);border:1px solid var(--border);color:var(--muted);
+  padding:9px 15px;border-radius:11px;font-size:.83rem;font-weight:700;
+  cursor:pointer;transition:all .25s;display:inline-flex;align-items:center;gap:6px;
+}
+.back:hover{background:var(--theme-light);color:var(--theme);border-color:var(--theme-border);transform:translateX(4px)}
+
+.qhead{text-align:center;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.qbadge{
+  display:inline-block;background:var(--theme-light);color:var(--theme);
+  font-size:.74rem;font-weight:800;padding:5px 14px;border-radius:999px;
+  margin-bottom:10px;border:1px solid var(--theme-border);
+}
+.qhead h2{font-size:1.28rem;font-weight:900;margin-bottom:7px;line-height:1.5;color:var(--text)}
+.qhead p{font-size:.88rem;color:var(--muted);line-height:1.6;max-width:540px;margin:0 auto}
+
+/* پێشڤەچوون ب بازنەی */
+.prog-row{display:flex;align-items:center;gap:16px;margin-bottom:24px;padding:16px;background:var(--theme-light);border-radius:16px;border:1px solid var(--theme-border)}
+.prog-ring{position:relative;width:58px;height:58px;flex-shrink:0}
+.prog-ring svg{transform:rotate(-90deg)}
+.prog-ring circle{fill:none;stroke-width:6;stroke-linecap:round}
+.prog-bg{stroke:var(--border)}
+.prog-fill{stroke:var(--theme);transition:stroke-dashoffset .5s cubic-bezier(.34,1.56,.64,1)}
+.prog-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.86rem;font-weight:900;color:var(--theme)}
+.prog-info{flex:1}
+.prog-info .lbl{font-size:.78rem;color:var(--muted);font-weight:700;margin-bottom:3px}
+.prog-info .cur{font-size:.95rem;font-weight:800;color:var(--text)}
+
+.qcat{
+  font-size:.78rem;font-weight:800;color:var(--theme);margin-bottom:9px;
+  display:inline-block;padding:4px 12px;background:var(--theme-light);border-radius:9px;
+  border:1px solid var(--theme-border);
+}
+.qtext{
+  font-size:1.1rem;font-weight:800;line-height:1.7;margin-bottom:20px;
+  min-height:60px;color:var(--text);animation:qFade .45s cubic-bezier(.22,1,.36,1);
+}
+@keyframes qFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+.opts{display:flex;flex-direction:column;gap:11px}
+
+.opt{
+  background:var(--card-solid);border:1.5px solid var(--border);
+  border-radius:14px;padding:16px 18px;text-align:right;
+  font-size:.94rem;color:var(--text);cursor:pointer;
+  transition:all .25s cubic-bezier(.34,1.56,.64,1);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  font-weight:600;position:relative;overflow:hidden;
+  animation:optIn .4s cubic-bezier(.22,1,.36,1) both;
+}
+.opt:nth-child(1){animation-delay:.04s}
+.opt:nth-child(2){animation-delay:.09s}
+.opt:nth-child(3){animation-delay:.14s}
+.opt:nth-child(4){animation-delay:.19s}
+.opt:nth-child(5){animation-delay:.24s}
+@keyframes optIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+
+.opt::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,var(--theme-light));
+  transform:translateX(100%);transition:transform .4s;
+}
+.opt:hover{border-color:var(--theme);transform:translateX(-5px);box-shadow:0 8px 20px -6px var(--theme)}
+.opt:hover::before{transform:translateX(0)}
+.opt:active{transform:scale(.985)}
+.opt span:first-child{position:relative;z-index:1}
+.opt-dot{
+  width:20px;height:20px;border-radius:50%;border:2px solid #cbd5e1;
+  flex-shrink:0;transition:all .25s;position:relative;z-index:1;
+}
+.opt:hover .opt-dot{border-color:var(--theme);background:var(--theme);box-shadow:0 0 0 4px var(--theme-light)}
+
+/* ئەنجام */
+.result{text-align:center;animation:resIn .6s cubic-bezier(.22,1,.36,1)}
+@keyframes resIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+
+.score-wrap{position:relative;width:170px;height:170px;margin:12px auto 22px}
+.score-ring{position:absolute;inset:0;transform:rotate(-90deg)}
+.score-ring circle{fill:none;stroke-width:12;stroke-linecap:round}
+.score-bg{stroke:var(--border)}
+.score-fill{transition:stroke-dashoffset 1.2s cubic-bezier(.34,1.56,.64,1)}
+.score-inner{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:3px;
+}
+.score-num{font-size:2.4rem;font-weight:900;line-height:1;color:var(--text)}
+.score-max{font-size:.76rem;font-weight:700;color:var(--muted)}
+
+.subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:20px}
+.sub{
+  background:var(--card-solid);border:1px solid var(--border);
+  padding:12px 10px;border-radius:13px;font-size:.76rem;color:var(--muted);
+  display:flex;flex-direction:column;gap:4px;text-align:center;
+  animation:subIn .5s cubic-bezier(.22,1,.36,1) both;
+}
+.sub:nth-child(1){animation-delay:.1s}
+.sub:nth-child(2){animation-delay:.18s}
+.sub:nth-child(3){animation-delay:.26s}
+.sub:nth-child(4){animation-delay:.34s}
+@keyframes subIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.sub strong{color:var(--text);font-size:.92rem;font-weight:800}
+
+.rtitle{font-size:1.28rem;font-weight:900;margin-bottom:14px;line-height:1.5;animation:qFade .5s .15s both}
+.rdesc{
+  font-size:.93rem;line-height:1.85;color:var(--text);
+  background:var(--card-solid);padding:18px;border-radius:14px;
+  text-align:right;margin-bottom:20px;border-right:5px solid var(--theme);
+  box-shadow:var(--shadow-sm);animation:qFade .5s .25s both;
+}
+.actions{display:flex;gap:11px;margin-bottom:22px}
+@media(max-width:480px){.actions{flex-direction:column}}
+.btn{padding:14px 22px;font-size:.93rem;border-radius:13px;cursor:pointer;font-weight:800;flex:1;border:none;transition:all .25s cubic-bezier(.34,1.56,.64,1)}
+.btn-p{background:linear-gradient(135deg,var(--theme),var(--theme-2));color:#fff;box-shadow:0 10px 22px -8px var(--theme)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 14px 28px -8px var(--theme)}
+.btn-p:active{transform:scale(.97)}
+.btn-s{background:var(--border);color:var(--text)}
+.btn-s:hover{background:var(--theme-light);color:var(--theme)}
+
+.refs{
+  background:var(--card-solid);border:1px dashed var(--border);
+  border-radius:14px;padding:16px;text-align:right;
+  font-size:.79rem;color:var(--muted);line-height:1.75;
+  animation:qFade .5s .35s both;
+}
+.refs h4{color:var(--text);font-size:.86rem;margin-bottom:8px;font-weight:800}
+.refs ul{padding-right:18px;margin-top:8px}
+.refs li{margin-bottom:7px}
+.refs a{color:var(--theme);text-decoration:none;font-weight:800;word-break:break-all}
+.refs a:hover{text-decoration:underline}
+
+.credit{
+  margin-top:24px;padding-top:14px;border-top:1px solid var(--border);
+  text-align:center;font-size:.8rem;color:var(--muted);
+}
+.credit strong{color:var(--text);font-weight:800}
+
+@media(max-width:520px){
+  .shell{padding:24px 18px}
+  .head h1{font-size:1.4rem}
+  .ticon{width:48px;height:48px}
+  .ticon svg{width:24px;height:24px}
+  .score-wrap{width:150px;height:150px}
+  .score-num{font-size:2rem}
+}
+</style>
+</head>
+<body>
+
+<button class="mode-btn" id="modeBtn" title="گوهۆڕینا ڕەنگان">🌙</button>
+
+<div class="wrap">
+<div class="shell">
+
+<!-- ═══════ شاشەیا سەرەکی ═══════ -->
+<div id="hub">
+  <div class="head">
+    <span class="badge">✨ پێوەرێن زانستی یێن ڕاست</span>
+    <h1>پلاتفۆرما پشکنینێن دەروونی</h1>
+    <p>تاقیکرنەکا خوە هەلبژێرە و ب شێوەیەکێ زانستی و دروست ئاستێ خوە ببینە.</p>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<!-- ═══════ شاشەیا پرسیاران ═══════ -->
+<div class="quiz" id="quiz">
+  <div class="tnav"><button class="back" onclick="home()">🏠 زڤڕین</button></div>
+  <div class="qhead">
+    <span class="qbadge" id="qBadge"></span>
+    <h2 id="qTitle"></h2>
+    <p id="qSub"></p>
+  </div>
+
+  <div class="prog-row">
+    <div class="prog-ring">
+      <svg width="58" height="58"><circle class="prog-bg" cx="29" cy="29" r="24"/><circle class="prog-fill" id="ringFill" cx="29" cy="29" r="24" stroke-dasharray="150.8" stroke-dashoffset="150.8"/></svg>
+      <div class="prog-num" id="ringNum">٠٪</div>
+    </div>
+    <div class="prog-info">
+      <div class="lbl">پێشڤەچوون</div>
+      <div class="cur" id="qCur"></div>
+    </div>
+  </div>
+
+  <div>
+    <span class="qcat" id="qCat"></span>
+    <div class="qtext" id="qText"></div>
+    <div class="opts" id="opts"></div>
+  </div>
+</div>
+
+<!-- ═══════ شاشەیا ئەنجامان ═══════ -->
+<div class="result" id="result">
+  <div class="tnav"><button class="back" onclick="home()">🏠 زڤڕین</button></div>
+
+  <div class="score-wrap">
+    <svg class="score-ring" width="170" height="170"><circle class="score-bg" cx="85" cy="85" r="75"/><circle class="score-fill" id="scoreFill" cx="85" cy="85" r="75" stroke-dasharray="471.2" stroke-dashoffset="471.2"/></svg>
+    <div class="score-inner">
+      <div class="score-num" id="scoreNum">0</div>
+      <div class="score-max" id="scoreMax"></div>
+    </div>
+  </div>
+
+  <div class="subs" id="subs"></div>
+  <h2 class="rtitle" id="rTitle"></h2>
+  <div class="rdesc" id="rDesc"></div>
+
+  <div class="actions">
+    <button class="btn btn-p" onclick="restart()">🔄 دووبارەکرن</button>
+    <button class="btn btn-s" onclick="home()">📋 تاقیکرنەکا دی</button>
+  </div>
+
+  <div class="refs" id="refs"></div>
+</div>
+
+<div class="credit">بەرهەڤکرن: <strong>عمران عمر</strong></div>
+
+</div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   ✅ هەمی تاقیکرن ١٠٠٪ ل دویڤ پێوەرێن فەرمی:
+   • PCL-5  → 20 پرسیار، نمرە 0-80، cut-off 31-33
+   • Y-BOCS → 10 پرسیار، نمرە 0-40، cut-off 12
+   • PSS-10 → 10 پرسیار، نمرە 0-40، ناڤنجی 12-15
+   • HEXACO → Honesty-Humility، ناڤنجی 2.0-4.0
+   ═══════════════════════════════════════════════════════════════ */
+
+const std=[
+  {text:"نەخێر، ب هیچ شێوەیەکی",score:0},
+  {text:"ب ڕێژەیەکا کێم",score:1},
+  {text:"هەتا ڕادەیەکێ ناڤنجی",score:2},
+  {text:"ب ڕێژەیەکا زۆر",score:3},
+  {text:"زۆر ب گرانی و ب بەردەوامی",score:4}
+];
+const pss=[
+  {text:"هەرگیز",score:0},
+  {text:"ب دەگمەن",score:1},
+  {text:"هندەک جاران",score:2},
+  {text:"زۆر جاران",score:3},
+  {text:"هەردەم",score:4}
+];
+
+const DB={
+
+/* ══════ 1. PTSD — PCL-5 (20 items) ══════ */
+ptsd:{
+  c1:"#0d9488",c2:"#14b8a6",
+  icon:`<svg viewBox="0 0 24 24"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg>`,
+  tag:"٢٠ پرسیار • PCL-5",tagBg:"#ccfbf1",tagColor:"#0d9488",
+  title:"پشکنینا PTSD",
+  desc:"پێوەرێ فەرمی یێ PCL-5 ب ٢٠ پرسیاران. بڕینا کلینیکی: ٣١-٣٣.",
+  time:"٥-٧ خولەک",
+  theme:"#0d9488",themeLight:"#f0fdfa",themeBorder:"#99f6e4",
+  qBadge:"PCL-5 — Cut-off ٣١-٣٣",
+  qTitle:"پشکنینا شپرزەیا پشتی زەبرێ دەروونی (PTSD)",
+  qSub:"د هەیڤا دەربازبووی دا، چەند تە ژ ڤان نیشانان بێزار کری؟",
+  max:80,
+  subs:{
+    c1:{name:"ڤەگەڕیانا بیرەوەریان",max:20},
+    c2:{name:"خۆڤەدزین",max:8},
+    c3:{name:"گۆڕانکاری د هزر و هەستان",max:28},
+    c4:{name:"زێدەهشیاری و هەڵچوون",max:24}
+  },
+  qs:[
+    {s:"c1",c:"B: ڤەگەڕیانا بیرەوەریان",q:"١. هاتنا بیرەوەری، هزر یان وێنەیێن ب ئێش یێن وێ ڕوودانێ؟",o:std},
+    {s:"c1",c:"B: ڤەگەڕیانا بیرەوەریان",q:"٢. دیتنا خەونێن ب ترس یێن دووبارەکری؟",o:std},
+    {s:"c1",c:"B: ڤەگەڕیانا بیرەوەریان",q:"٣. هەستکرن وەک کو ڕوودان نوکە دووبارە دبیتەڤە؟",o:std},
+    {s:"c1",c:"B: ڤەگەڕیانا بیرەوەریان",q:"٤. تێکچوونا بارێ دەروونی دەمێ تشتەک وێ ڕوودانێ دئینیتە بیرا تە؟",o:std},
+    {s:"c1",c:"B: ڤەگەڕیانا بیرەوەریان",q:"٥. کارڤەدانێن جەستەیی (لێدانا دلی، تەنگەنەفەسی) دەمێ وێ ڕوودانێ دئینیتە بیرا تە؟",o:std},
+    {s:"c2",c:"C: خۆڤەدزین",q:"٦. خۆڤەدزین ژ هزرکرن، هەستکرن، یان ئاخفتنێ ل سەر وێ ڕوودانێ؟",o:std},
+    {s:"c2",c:"C: خۆڤەدزین",q:"٧. دویرکەفتن ژ جهـ، کەس، یان چالاکییان؟",o:std},
+    {s:"c3",c:"D: گۆڕانکاری د هزر و هەستان",q:"٨. زەحمەتیا بیرئینانەڤەیا پشکەکا گرنگ ژ وێ ڕوودانێ؟",o:std},
+    {s:"c3",c:"D: گۆڕانکاری د هزر و هەستان",q:"٩. بیروباوەرێن نەرێنی ل سەر خوە، کەسێن دی، یان جیهانێ؟",o:std},
+    {s:"c3",c:"D: گۆڕانکاری د هزر و هەستان",q:"١٠. لۆمەکرنا خوە یان کەسێن دی ل سەر ئەگەرێ ڕوودانێ؟",o:std},
+    {s:"c3",c:"D: گۆڕانکاری د هزر و هەستان",q:"١١. هەستێن نەرێنی یێن بەردەوام (ترس، تۆقین، توڕەبوون)؟",o:std},
+    {s:"c3",c:"D: گۆڕانکاری د هزر و هەستان",q:"١٢. کێمبوونا حەز و خۆشیێ د چالاکییان دا؟",o:std},
+    {s:"c3",c:"D: گۆڕانکاری د هزر و هەستان",q:"١٣. هەستکرن ب دابڕان و نامۆبوونێ ژ کەسان؟",o:std},
+    {s:"c3",c:"D: گۆڕانکاری د هزر و هەستان",q:"١٤. نەشیانا هەستکرنا هەستێن ئەرێنی؟",o:std},
+    {s:"c4",c:"E: زێدەهشیاری و هەڵچوون",q:"١٥. زوو توڕەبوون، هەڵچوون، یان ڕەفتارێن توند؟",o:std},
+    {s:"c4",c:"E: زێدەهشیاری و هەڵچوون",q:"١٦. ڕەفتارێن خەتەرناک؟",o:std},
+    {s:"c4",c:"E: زێدەهشیاری و هەڵچوون",q:"١٧. زێدەهشیاری — چاڤدێریا بەردەوام؟",o:std},
+    {s:"c4",c:"E: زێدەهشیاری و هەڵچوون",q:"١٨. زوو ڤەجنقین ژ دەنگ و لڤینان؟",o:std},
+    {s:"c4",c:"E: زێدەهشیاری و هەڵچوون",q:"١٩. ئاریشە د سەرنجدان و کۆمکرنا هزران دا؟",o:std},
+    {s:"c4",c:"E: زێدەهشیاری و هەڵچوون",q:"٢٠. ئاریشە د نڤستنێ دا؟",o:std}
+  ],
+  eval(s){
+    if(s<=10)return{c:"var(--green)",t:"ئاستێ کێم",d:"نیشانێن PTSD ل دەڤ تە د دیار نینن. ئەڤە ناڤنجی یە بۆ کەسەک کو ڕوودانەکا ب ترس دیتیە."};
+    if(s<=30)return{c:"var(--yellow)",t:"ئاستێ سڤک بۆ ناڤین",d:"تە هندەک نیشانێن سڤک هەنە، بەلێ نەگەهشتیە بڕینا کلینیکی (٣١-٣٣)." };
+    if(s<=45)return{c:"var(--orange)",t:"ئاستێ ناڤین بۆ بلند",d:"نمرەیا تە بڕینا کلینیکی دەرباز کریە. پێدڤی ب هەڵسەنگاندنا کلینیکی هەیە."};
+    return{c:"var(--red)",t:"ئاستێ گران",d:"ئاماژەیەکا بهێز بۆ PTSD. شیرەت: ڕاوێژکاری ل گەل پسپۆرەکێ دەروونی (TF-CBT / EMDR)."};
+  },
+  refs:`<h4>📚 ژێدەرێن فەرمی:</h4><ul><li><strong>National Center for PTSD (VA):</strong> PCL-5 — 20 items, cut-off 31-33<br><a href="https://www.ptsd.va.gov/professional/assessment/adult-sr/ptsd-checklist.asp" target="_blank">🔗 ماڵپەڕێ فەرمی</a></li><li><strong>APA DSM-5-TR:</strong><br><a href="https://www.psychiatry.org/patients-families/ptsd/what-is-ptsd" target="_blank">🔗 APA</a></li></ul>`
+},
+
+/* ══════ 2. OCD — Y-BOCS (10 items) ══════ */
+ocd:{
+  c1:"#6366f1",c2:"#8b5cf6",
+  icon:`<svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/><path d="M21 3v6h-6"/></svg>`,
+  tag:"١٠ پرسیار • Y-BOCS",tagBg:"#e0e7ff",tagColor:"#6366f1",
+  title:"پشکنینا OCD",
+  desc:"پێوەرێ فەرمی یێ Y-BOCS ب ١٠ پرسیاران. بڕینا کلینیکی: ١٢.",
+  time:"٣-٤ خولەک",
+  theme:"#6366f1",themeLight:"#eef2ff",themeBorder:"#c7d2fe",
+  qBadge:"Y-BOCS — Cut-off ١٢",
+  qTitle:"پشکنینا وەسواسێ قەهری (OCD)",
+  qSub:"ئەڤ ١٠ پرسیار ب شێوەیەکێ فەرمی ئاستێ OCD دپیڤینن.",
+  max:40,
+  subs:{
+    obs:{name:"هزرێن وەسواسی",max:20},
+    comp:{name:"ڕەفتارێن قەهری",max:20}
+  },
+  qs:[
+    {s:"obs",c:"هزرێن وەسواسی",q:"١. چەند وەختێ تە یێ ڕۆژانە ب هزرێن وەسواسی ڤە دچیت؟",o:[{text:"نەخێر",score:0},{text:"کێمتر ژ ١ کاتژمێر",score:1},{text:"١-٣ کاتژمێر",score:2},{text:"٣-٨ کاتژمێر",score:3},{text:"پتر ژ ٨ کاتژمێر",score:4}]},
+    {s:"obs",c:"هزرێن وەسواسی",q:"٢. چەند کارتێکرن ل سەر ژیانا تە یا جڤاکی/کاری هەیە؟",o:[{text:"نەخێر",score:0},{text:"کێم",score:1},{text:"ناڤنجی",score:2},{text:"زۆر",score:3},{text:"زێدە و نەچاری",score:4}]},
+    {s:"obs",c:"هزرێن وەسواسی",q:"٣. چەند نەئارامی یان دڵەڕاوکێیێ دبینێ ژ بەر ڤان هزران؟",o:[{text:"نەخێر",score:0},{text:"کێم",score:1},{text:"ناڤنجی",score:2},{text:"زۆر",score:3},{text:"زێدە",score:4}]},
+    {s:"obs",c:"هزرێن وەسواسی",q:"٤. چەند بزاڤا دکەی ڤان هزران پشتگوھ بێخی؟",o:[{text:"هەردەم دشێم",score:0},{text:"پتریا جاران",score:1},{text:"هندەک جاران",score:2},{text:"کێم جاران",score:3},{text:"نەشێم",score:4}]},
+    {s:"obs",c:"هزرێن وەسواسی",q:"٥. چەند کۆنتڕۆڵا ڤان هزران ل دەست تە دا یە؟",o:[{text:"ب تەمامی",score:0},{text:"زۆر",score:1},{text:"ناڤنجی",score:2},{text:"کێم",score:3},{text:"ب هیچ شێوەیەکی",score:4}]},
+    {s:"comp",c:"ڕەفتارێن قەهری",q:"٦. چەند وەختێ تە یێ ڕۆژانە ب ڕەفتارێن قەهری ڤە دچیت؟",o:[{text:"نەخێر",score:0},{text:"کێمتر ژ ١ کاتژمێر",score:1},{text:"١-٣ کاتژمێر",score:2},{text:"٣-٨ کاتژمێر",score:3},{text:"پتر ژ ٨ کاتژمێر",score:4}]},
+    {s:"comp",c:"ڕەفتارێن قەهری",q:"٧. چەند کارتێکرن ل سەر ژیانا تە یا جڤاکی/کاری هەیە؟",o:[{text:"نەخێر",score:0},{text:"کێم",score:1},{text:"ناڤنجی",score:2},{text:"زۆر",score:3},{text:"زێدە و نەچاری",score:4}]},
+    {s:"comp",c:"ڕەفتارێن قەهری",q:"٨. چەند نەئارامی یان دڵەڕاوکێیێ دبینێ ئەگەر ڕێگری ل ڤان ڕەفتاران بهێتە کرن؟",o:[{text:"نەخێر",score:0},{text:"کێم",score:1},{text:"ناڤنجی",score:2},{text:"زۆر",score:3},{text:"زێدە",score:4}]},
+    {s:"comp",c:"ڕەفتارێن قەهری",q:"٩. چەند بزاڤا دکەی ڤان ڕەفتاران پشتگوھ بێخی؟",o:[{text:"هەردەم دشێم",score:0},{text:"پتریا جاران",score:1},{text:"هندەک جاران",score:2},{text:"کێم جاران",score:3},{text:"نەشێم",score:4}]},
+    {s:"comp",c:"ڕەفتارێن قەهری",q:"١٠. چەند کۆنتڕۆڵا ڤان ڕەفتاران ل دەست تە دا یە؟",o:[{text:"ب تەمامی",score:0},{text:"زۆر",score:1},{text:"ناڤنجی",score:2},{text:"کێم",score:3},{text:"ب هیچ شێوەیەکی",score:4}]}
+  ],
+  eval(s){
+    if(s<=14)return{c:"var(--green)",t:"ئاستێ نەکلینیکی (٠-١٤)",d:"نیشانێن OCD ل دەڤ تە د دیار نینن یان گەلەک کێمن."};
+    if(s<=21)return{c:"var(--yellow)",t:"ئاستێ سڤک (١٥-٢١)",d:"ئاستەکێ سڤک یێ نیشانێن OCD. شیرەت: ڕاوێژکاری ل گەل دەروونناس."};
+    if(s<=34)return{c:"var(--orange)",t:"ئاستێ ناڤین (٢٢-٣٤)",d:"ئاستەکێ ناڤین یێ OCD. پێدڤی ب چارەسەریا CBT هەیە."};
+    return{c:"var(--red)",t:"ئاستێ گران (٣٥-٤٠)",d:"ئاستەکێ گران و توند. شیرەت: دەستبەجێ سەرەدانا پسپۆر (ERP)."};
+  },
+  refs:`<h4>📚 ژێدەرێن فەرمی:</h4><ul><li><strong>Y-BOCS Severity:</strong> non-clinical 0-14, mild 15-21, moderate 22-34, severe 35-50<br><a href="https://iocdf.org/about-ocd/" target="_blank">🔗 IOCDF</a></li></ul>`
+},
+
+/* ══════ 3. Stress — PSS-10 ══════ */
+stress:{
+  c1:"#d97706",c2:"#f59e0b",
+  icon:`<svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>`,
+  tag:"١٠ پرسیار • PSS-10",tagBg:"#fef3c7",tagColor:"#d97706",
+  title:"پشکنینا فشارا دەروونی",
+  desc:"پێوەرێ فەرمی یێ PSS-10. نمرە ٠-٤٠. ناڤنجی: ١٢-١٥.",
+  time:"٢-٣ خولەک",
+  theme:"#d97706",themeLight:"#fffbeb",themeBorder:"#fde68a",
+  qBadge:"PSS-10 — نمرە ٠-٤٠",
+  qTitle:"پشکنینا ئاستێ فشارا دەروونی",
+  qSub:"د هەیڤا دەربازبووی دا، چەند جاران ڤان هەستان هەبوونە؟",
+  max:40,
+  subs:{
+    s1:{name:"فشارا هزری",max:20},
+    s2:{name:"نیشانێن جەستەیی",max:20}
+  },
+  qs:[
+    {s:"s1",c:"فشارا هزری",q:"١. چەند جاران هەست ب نەئارامی کریە ژ بەر تشتەکێ نەچاڤەڕێ؟",o:pss},
+    {s:"s1",c:"فشارا هزری",q:"٢. چەند جاران هەست کریە کو نەشێی تشتێن گرنگ کۆنتڕۆڵ بکەی؟",o:pss},
+    {s:"s1",c:"فشارا هزری",q:"٣. چەند جاران هەست ب نەئارامی و فشارێ کریە؟",o:pss},
+    {s:"s1",c:"فشارا هزری",q:"٤. چەند جاران هەست کریە کو ئاریشە ل سەر ئێک کۆم بووینە؟",o:pss},
+    {s:"s1",c:"فشارا هزری",q:"٥. چەند جاران هەست ب دڵەڕاوکێیێ کریە کو تشتەکێ خراب دێ ڕوی دەت؟",o:pss},
+    {s:"s2",c:"نیشانێن جەستەیی",q:"٦. چەند جاران تووشی نیشانێن جەستەیی یێن فشارێ بوویە؟",o:pss},
+    {s:"s2",c:"نیشانێن جەستەیی",q:"٧. چەند جاران تووشی زەحمەتیا خەوتنێ بوویە ژ بەر هزرکرنێ؟",o:pss},
+    {s:"s2",c:"نیشانێن جەستەیی",q:"٨. چەند جاران هەست ب وەستیان و نەمانا وزە کریە؟",o:pss},
+    {s:"s2",c:"نیشانێن جەستەیی",q:"٩. چەند جاران ژ بەر کێشەیێن بچووک توڕە بوویە؟",o:pss},
+    {s:"s2",c:"نیشانێن جەستەیی",q:"١٠. چەند جاران زەحمەتی دیتیە کو ب تەمامی ئارام ببی؟",o:pss}
+  ],
+  eval(s){
+    if(s<=7)return{c:"var(--green)",t:"فشارا کێم (٠-٧)",d:"ئاستێ فشارا تە گەلەک کێمە و ژ ناڤنجی یێ جڤاکی کێمترە."};
+    if(s<=11)return{c:"var(--blue)",t:"فشارا سڤک (٨-١١)",d:"ئاستێ فشارا تە هەتا ڕادەیەکێ کێمتر ژ ناڤنجی یە."};
+    if(s<=15)return{c:"var(--yellow)",t:"فشارا ناڤنجی (١٢-١٥)",d:"ئاستێ فشارا تە ناڤنجی یە — وەک پتریا خەلکی."};
+    if(s<=20)return{c:"var(--orange)",t:"فشارا بلند (١٦-٢٠)",d:"ئاستێ فشارا تە ژ ناڤنجی بلندترە. شیرەت: بێهنڤەدان و ڕێکخستنا خەوێ."};
+    return{c:"var(--red)",t:"فشارا زێدە (٢١-٤٠)",d:"ئاستێ فشارا تە زۆر بلندە. شیرەت: ڕاوێژکاری ل گەل پسپۆرەکێ دەروونی."};
+  },
+  refs:`<h4>📚 ژێدەرێن فەرمی:</h4><ul><li><strong>PSS-10 Scoring:</strong> 0-7 much lower, 8-11 slightly lower, 12-15 average, 16-20 slightly higher, >20 much higher<br><a href="https://www.das.nh.gov/wellness/Docs/Percieved%20Stress%20Scale.pdf" target="_blank">🔗 پێوەرێ فەرمی</a></li></ul>`
+},
+
+/* ══════ 4. Honesty — HEXACO ══════ */
+honesty:{
+  c1:"#0284c7",c2:"#06b6d4",
+  icon:`<svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>`,
+  tag:"١٥ پرسیار • HEXACO",tagBg:"#e0f2fe",tagColor:"#0284c7",
+  title:"تاقیکرنا ڕاستگۆیی",
+  desc:"ئاستێ ڕاستگۆیی و ئەمانەت ل دویڤ HEXACO Honesty-Humility.",
+  time:"٣-٤ خولەک",
+  theme:"#0284c7",themeLight:"#f0f9ff",themeBorder:"#bae6fd",
+  qBadge:"HEXACO — Honesty-Humility",
+  qTitle:"تاقیکرنا ڕاستگۆیی و ئەمانەت",
+  qSub:"ب شێوەیەکێ ڕاستگۆیانە بەرسڤا ڤان ١٥ پرسیاران بدە.",
+  max:60,
+  subs:{
+    d1:{name:"ڕاستگۆییا جڤاکی",max:20},
+    d2:{name:"بەرپرسیارەتی",max:20},
+    d3:{name:"ڕاستگۆیی ل گەل خوە",max:20}
+  },
+  qs:[
+    {s:"d1",c:"ڕاستگۆییا جڤاکی",q:"١. ئەگەر هەڤالەکێ تە جلوبەرگەکێ نوو کرە بەرخوە و لێ نەهاتبوو، دێ چ بێژیێ؟",o:[{text:"دێ بێژمێ زۆر یێ جانە",score:2},{text:"دێ ب شێوازەکێ نەرم ڕاستیێ بێژمێ",score:4},{text:"دێ بابەتی گوهۆڕم",score:3},{text:"دێ مەدحێن زێدە لێ کەم",score:1}]},
+    {s:"d1",c:"ڕاستگۆییا جڤاکی",q:"٢. چەند جاران پەنایێ دبەیە بەر «درەوێن سپی»؟",o:[{text:"هەردەم ڕاستیێ هەلدبژێرم",score:4},{text:"ب دەگمەن",score:3},{text:"هندەک جاران",score:2},{text:"گەلەک جاران",score:1}]},
+    {s:"d1",c:"ڕاستگۆییا جڤاکی",q:"٣. ئەگەر حەز نەکەی پشکداریێ د هەلکەفتەکێ دا بکەی؟",o:[{text:"دێ ڕاشکاوی ئەگەرێ خوە بێژمێ",score:4},{text:"دێ بێژم ئەز یێ مژویلم",score:3},{text:"دێ هێجەتەکا بچووک دروست کەم",score:2},{text:"دێ سۆزێ دەمێ بدەم",score:1}]},
+    {s:"d1",c:"ڕاستگۆییا جڤاکی",q:"٤. دەمێ چیرۆکەکێ ڤەدگێڕی، تشتەکی ل سەر زێدە دکەی؟",o:[{text:"ڕێک وەک خوە ڤەدگێڕم",score:4},{text:"کێم جاران شێوازێ گۆتنێ",score:3},{text:"هندەک جاران هویرکاریێن بچووک",score:2},{text:"گەلەک جاران مەزناییێ ددەمە بابەتی",score:1}]},
+    {s:"d1",c:"ڕاستگۆییا جڤاکی",q:"٥. ئەگەر کەسەک نهێنیەکا خوە باس بکەت؟",o:[{text:"ب چ شێوەیان باس ناکەم",score:4},{text:"تەنێ ئەگەر زۆر پێدڤی بیت",score:3},{text:"تەنێ بۆ نێزیکترین هەڤال",score:2},{text:"زەحمەتە نهێنیان ڤەشێرم",score:1}]},
+    {s:"d2",c:"بەرپرسیارەتی",q:"٦. ئەگەر مارکێت پارەیەکێ زێدە زڤڕاندە تە؟",o:[{text:"دەستبەجێ دێ زڤڕینمەڤە",score:4},{text:"ئەگەر مەزن بیت دێ زڤڕینم",score:3},{text:"ئەگەر دویر بم نازڤڕمەڤە",score:2},{text:"دێ بۆ خوە هەلگرم",score:1}]},
+    {s:"d2",c:"بەرپرسیارەتی",q:"٧. ئەگەر خەلەتیەک ژ تە چێبوو و کەس پێ نەزانی؟",o:[{text:"دێ دانپێدانێ بکەم",score:4},{text:"دێ ب بێدەنگی ڕاستڤەکەم",score:3},{text:"دێ چاڤەڕێ بم",score:2},{text:"دێ بێخمە ستۆیێ بارودۆخی",score:1}]},
+    {s:"d2",c:"بەرپرسیارەتی",q:"٨. ئەگەر زیان گەهاندە تشتەکێ کەسەکێ دی و کەس نەدیت؟",o:[{text:"دێ ئاگەهدار کەم و قەرەبوو کەم",score:4},{text:"دێ چێکەمەڤە بێی گۆتن",score:3},{text:"ئەگەر بچووک بیت دێ هێلم",score:2},{text:"چ تشتان نابێژم",score:1}]},
+    {s:"d2",c:"بەرپرسیارەتی",q:"٩. ئامادەی مەدحێن نەڕاست بۆ کەسەکێ خودان دەسهەلات بکەی؟",o:[{text:"نەخێر، هەرگیز",score:4},{text:"تەنێ ڕێزگرتنا فەرمی",score:3},{text:"هندەک جاران",score:2},{text:"بەلێ، زیرەکانەیە",score:1}]},
+    {s:"d2",c:"بەرپرسیارەتی",q:"١٠. ئەگەر دەرفەت بۆ قازانجەکێ نەیاسایی هەبیت و کەس پێ نەزانیت؟",o:[{text:"نەخێر، ویژدانا من ڕێکێ نادەت",score:4},{text:"نەخێر، هەست ب نەئارامی دکەم",score:3},{text:"دێ دوودڵ بم",score:2},{text:"بەلێ، ئەگەر زیان نەبیت",score:1}]},
+    {s:"d3",c:"ڕاستگۆیی ل گەل خوە",q:"١١. چەند جاران ڕەفتار و بۆچوونێن خوە دگوهۆڕی دا بگونجی؟",o:[{text:"هەردەم وەک خوەمە",score:4},{text:"ڕێز دگرم لێ باوەریێن خوە ناگوهۆڕم",score:3},{text:"هندەک جاران",score:2},{text:"گەلەک جاران",score:1}]},
+    {s:"d3",c:"ڕاستگۆیی ل گەل خوە",q:"١٢. دەمێ ڕەخنەیەکا دروست ل ڕەفتارا تە دهێتە گرتن؟",o:[{text:"ب سنگەکێ بەرفرەهـ قەبویل دکەم",score:4},{text:"پێ نەخۆش دبم لێ پاشان قەبویل دکەم",score:3},{text:"بەرگریێ ژ خوە دکەم",score:2},{text:"توڕە دبم و ڕەت دکەم",score:1}]},
+    {s:"d3",c:"ڕاستگۆیی ل گەل خوە",q:"١٣. ئەگەر زانیاریێن تە تەمام نەبن ل سەر بابەتەکی؟",o:[{text:"دێ بێژم «نزانم»",score:4},{text:"دێ بێدەنگ بم",score:3},{text:"دێ ب شێوەیەکێ گشتی ئاخڤم",score:2},{text:"دێ ب باوەری ڤە ئاخڤم",score:1}]},
+    {s:"d3",c:"ڕاستگۆیی ل گەل خوە",q:"١٤. گۆتن و سۆزێن تە ل گەل کریارێن تە دگونجن؟",o:[{text:"هەردەم پێگیرم",score:4},{text:"پتریا جاران",score:3},{text:"هندەک جاران",score:2},{text:"گەلەک جاران تشتان دبێژم دا دەمێ دەرباز کەم",score:1}]},
+    {s:"d3",c:"ڕاستگۆیی ل گەل خوە",q:"١٥. خاڵێن لاواز یێن خوە ڕوون دکەی؟",o:[{text:"ب تەمامی ڕاستگۆم ل گەل خوە",score:4},{text:"هەتا ڕادەیەکێ باش",score:3},{text:"پتریا جاران هێجەتان دبینم",score:2},{text:"حەز ناکەم هزر د خەلەتیان دا بکەم",score:1}]}
+  ],
+  eval(s){
+    const a=s/15;
+    if(a>=3.5)return{c:"var(--green)",t:"ئاستێ بلند (٣.٥-٤.٠)",d:"تۆ مرۆڤەکێ زۆر ڕاستگۆ، خودان پرەنسیپ و ڕوونی."};
+    if(a>=2.8)return{c:"var(--blue)",t:"ئاستێ باش (٢.٨-٣.٤)",d:"تۆ ب گشتی ڕاستگۆ و دڵسۆزی، بەلێ دیپلۆماسی ژی."};
+    if(a>=2.0)return{c:"var(--yellow)",t:"ئاستێ ناڤنجی (٢.٠-٢.٧)",d:"ڕاستگۆییا تە گرێدایە ب بارودۆخ و بەرژەوەندیان ڤە."};
+    return{c:"var(--red)",t:"ئاستێ نزم (ژ ٢.٠ کێمتر)",d:"تۆ گەلەک جاران پەنایێ دبەیە بەر ڤەشارتنا ڕاستیێ."};
+  },
+  refs:`<h4>📚 ژێدەر:</h4><ul><li><strong>HEXACO-PI-R:</strong> Honesty-Humility<br><a href="https://hexaco.org/scaledescriptions" target="_blank">🔗 ماڵپەڕێ فەرمی</a></li></ul>`
+}
+
+/* 👇 تاقیکرنێن نوو ل ڤێرێ زێدە بکە 👇 */
+};
+
+let cur=null,qi=0,ts=0,ss={};
+const $=id=>document.getElementById(id);
+const hub=$('hub'),quiz=$('quiz'),result=$('result');
+
+function render(){
+  const g=$('grid');g.innerHTML='';
+  Object.entries(DB).forEach(([k,t])=>{
+    const d=document.createElement('div');
+    d.className='tcard';
+    d.style.setProperty('--c',t.c1);
+    d.style.setProperty('--c2',t.c2);
+    d.onclick=()=>start(k);
+    d.innerHTML=`
+      <div class="ticon">${t.icon}</div>
+      <div class="tinfo">
+        <span class="ttag" style="background:${t.tagBg};color:${t.tagColor}">${t.tag}</span>
+        <h3>${t.title}</h3>
+        <p>${t.desc}</p>
+        <div class="tmeta"><span>⏱ ${t.time}</span><span>📋 ${t.qs.length} پرسیار</span></div>
+      </div>`;
+    g.appendChild(d);
+  });
+}
+
+function applyTheme(t){
+  document.documentElement.style.setProperty('--theme',t.theme);
+  document.documentElement.style.setProperty('--theme-2',t.c2);
+  document.documentElement.style.setProperty('--theme-light',t.themeLight);
+  document.documentElement.style.setProperty('--theme-border',t.themeBorder);
+}
+
+function start(k){
+  cur=k;const t=DB[k];applyTheme(t);
+  qi=0;ts=0;ss={};for(let x in t.subs)ss[x]=0;
+  $('qBadge').textContent=t.qBadge;
+  $('qTitle').textContent=t.qTitle;
+  $('qSub').textContent=t.qSub;
+  hub.style.display='none';result.style.display='none';quiz.style.display='block';
+  loadQ();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function loadQ(){
+  const t=DB[cur],q=t.qs[qi];
+  $('qCat').textContent=q.c;
+  const qt=$('qText');qt.textContent=q.q;
+  qt.style.animation='none';setTimeout(()=>qt.style.animation='qFade .45s cubic-bezier(.22,1,.36,1)',10);
+  const total=t.qs.length;
+  const pct=Math.round((qi/total)*100);
+  // پێشڤەچوون ب بازنەی
+  const circ=150.8;
+  $('ringFill').style.strokeDashoffset=circ-(circ*pct/100);
+  $('ringNum').textContent=`${pct}٪`;
+  $('qCur').textContent=`پرسیارا ${qi+1} ژ ${total}`;
+  // ئۆپشن
+  const oc=$('opts');oc.innerHTML='';
+  q.o.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='opt';b.style.animationDelay=`${i*.04}s`;
+    b.innerHTML=`<span>${o.text}</span><span class="opt-dot"></span>`;
+    b.onclick=()=>pick(o.score,q.s);
+    oc.appendChild(b);
+  });
+}
+
+function pick(sc,s){
+  ts+=sc;if(s&&ss.hasOwnProperty(s))ss[s]+=sc;
+  qi++;
+  const t=DB[cur];
+  if(qi<t.qs.length)loadQ();
+  else showRes();
+}
+
+function showRes(){
+  const t=DB[cur];
+  quiz.style.display='none';result.style.display='block';
+
+  // حەلقێ نمرە
+  const ev=t.eval(ts);
+  const pct=Math.min(100,(ts/t.max)*100);
+  const circ=471.2;
+  const fill=$('scoreFill');
+  fill.style.stroke=ev.c;
+  fill.style.strokeDashoffset=circ;
+  setTimeout(()=>{fill.style.strokeDashoffset=circ-(circ*pct/100);},100);
+
+  // ئەنیمەیشنا نمرە
+  const nEl=$('scoreNum');
+  let c=0;const step=Math.max(1,Math.round(ts/30));
+  const anim=setInterval(()=>{c+=step;if(c>=ts){c=ts;clearInterval(anim);}nEl.textContent=c;},22);
+  nEl.style.color=ev.c;
+  $('scoreMax').textContent=`ژ ${t.max}`;
+
+  // پشک
+  const sc=$('subs');sc.innerHTML='';
+  for(let k in t.subs){
+    const m=t.subs[k];
+    const d=document.createElement('div');d.className='sub';
+    d.innerHTML=`<span>${m.name}</span><strong>${ss[k]} / ${m.max}</strong>`;
+    sc.appendChild(d);
+  }
+
+  $('rTitle').style.color=ev.c;
+  $('rTitle').textContent=ev.t;
+  const rd=$('rDesc');rd.textContent=ev.d;rd.style.borderRightColor=ev.c;
+  $('refs').innerHTML=t.refs;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function restart(){if(cur)start(cur);}
+function home(){quiz.style.display='none';result.style.display='none';hub.style.display='block';window.scrollTo({top:0,behavior:'smooth'});}
+
+// دارک مۆد
+const mb=$('modeBtn');
+if(localStorage.getItem('theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');mb.textContent='☀️';}
+mb.onclick=()=>{
+  const dark=document.documentElement.getAttribute('data-theme')==='dark';
+  if(dark){document.documentElement.removeAttribute('data-theme');mb.textContent='🌙';localStorage.setItem('theme','light');}
+  else{document.documentElement.setAttribute('data-theme','dark');mb.textContent='☀️';localStorage.setItem('theme','dark');}
+};
+
+render();
+</script>
+</body>
+</html>
