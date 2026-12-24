@@ -1,17 +1,51 @@
 <!DOCTYPE html>
-<html lang="ku" dir="rtl">
+<html lang="ku" dir="rtl" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#0a0e27">
 <title>پلاتفۆرما زیرەکی و دەروونی</title>
 <style>
-:root{--green:#10b981;--yellow:#f59e0b;--red:#e11d48;--blue:#3b82f6}
+:root{
+  --green:#10b981;--yellow:#f59e0b;--red:#e11d48;--blue:#3b82f6;
+  --bg:#0a0e27;--txt:#fff;--muted:rgba(255,255,255,.7);
+  --card-bg:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
+  --card-border:rgba(255,255,255,.15);
+  --glass:rgba(255,255,255,.1);
+  --glass-strong:rgba(255,255,255,.15);
+  --ib-bg:rgba(255,255,255,.1);
+  --ib-border:rgba(255,255,255,.25);
+  --input-bg:rgba(255,255,255,.1);
+  --input-border:rgba(255,255,255,.3);
+  --overlay:rgba(5,7,25,.72);
+  --modal-bg:linear-gradient(160deg,#25235a,#141638);
+  --br-line:rgba(255,255,255,.22);
+  --orb1:#7c5cff;--orb2:#00d4ff;--orb3:#ff4d9d;
+  --accent:#ec4899;
+}
+[data-theme="light"]{
+  --bg:#fdf2f8;--txt:#3b0a2a;--muted:#7a3b5c;
+  --card-bg:linear-gradient(160deg,#ffffff,#fff0f6);
+  --card-border:rgba(236,72,153,.18);
+  --glass:rgba(255,255,255,.8);
+  --glass-strong:rgba(255,255,255,.95);
+  --ib-bg:rgba(236,72,153,.08);
+  --ib-border:rgba(236,72,153,.25);
+  --input-bg:#ffffff;
+  --input-border:rgba(236,72,153,.25);
+  --overlay:rgba(59,10,42,.35);
+  --modal-bg:linear-gradient(160deg,#ffffff,#fce7f3);
+  --br-line:rgba(59,10,42,.2);
+  --orb1:#fbcfe8;--orb2:#f9a8d4;--orb3:#f472b6;
+  --accent:#db2777;
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-input{user-select:text;-webkit-user-select:text}
-html,body{margin:0;height:100%;overflow:hidden;background:#0a0e27;color:#fff;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif}
+input,textarea{user-select:text;-webkit-user-select:text}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;transition:background .4s,color .4s}
 body::before{content:"";position:fixed;inset:-60%;background:conic-gradient(from 0deg,#1b1464,#0a0e27,#5b247a,#0a0e27,#0f3460,#1b1464);animation:spin 45s linear infinite;z-index:0}
+[data-theme="light"] body::before{background:conic-gradient(from 0deg,#fff1f2,#fdf2f8,#fce7f3,#fff,#fce7f3,#fff1f2)}
 body::after{content:"";position:fixed;inset:0;background:radial-gradient(circle at 50% 30%,transparent,rgba(5,7,25,.75));z-index:0}
+[data-theme="light"] body::after{background:radial-gradient(circle at 50% 30%,transparent,rgba(255,245,247,.4))}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-40px)}}
 @keyframes pop{from{opacity:0;transform:scale(.9) translateY(14px)}to{opacity:1;transform:none}}
@@ -22,67 +56,119 @@ body::after{content:"";position:fixed;inset:0;background:radial-gradient(circle 
 @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 .orb{position:fixed;border-radius:50%;filter:blur(60px);opacity:.45;z-index:0;animation:float 12s ease-in-out infinite}
-.o1{width:220px;height:220px;background:#7c5cff;top:5%;left:-60px}
-.o2{width:260px;height:260px;background:#00d4ff;bottom:5%;right:-80px;animation-delay:-4s}
-.o3{width:180px;height:180px;background:#ff4d9d;top:50%;left:40%;animation-delay:-8s}
+.o1{width:220px;height:220px;background:var(--orb1);top:5%;left:-60px}
+.o2{width:260px;height:260px;background:var(--orb2);bottom:5%;right:-80px;animation-delay:-4s}
+.o3{width:180px;height:180px;background:var(--orb3);top:50%;left:40%;animation-delay:-8s}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:50}
 #app{position:relative;z-index:1;height:100%;max-width:560px;margin:0 auto}
 .screen{position:absolute;inset:0;display:none;flex-direction:column;padding:16px;overflow-y:auto}
+.screen.active{display:none;flex-direction:column}
 .screen.active{display:flex;animation:pop .5s ease}
 .grad{background:linear-gradient(90deg,#ffd86b,#ff7eb3,#7c5cff,#00d4ff,#ffd86b);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+[data-theme="light"] .grad{background:linear-gradient(90deg,#be185d,#db2777,#ec4899,#f472b6,#be185d);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* Splash */
-#splash{align-items:center;justify-content:center;text-align:center;gap:14px}
-.logo{font-size:90px;animation:pulse 1.8s infinite;filter:drop-shadow(0 0 30px #7c5cff)}
-#splash h1{font-size:32px;margin:0}
-.by{font-size:14px;opacity:.75;margin-top:10px}
-.by b{display:block;font-size:24px;margin-top:4px}
-.ld{width:180px;height:5px;border-radius:5px;background:rgba(255,255,255,.15);overflow:hidden;margin-top:20px}
-.ld i{display:block;height:100%;background:linear-gradient(90deg,#7c5cff,#00d4ff);animation:load 2.5s ease forwards}
+#splash{align-items:center;justify-content:center;text-align:center;gap:18px}
+.logo{font-size:96px;animation:pulse 1.8s infinite;filter:drop-shadow(0 0 30px #ec4899)}
+#splash h1{font-size:32px;margin:0;line-height:1.4}
+.ld{width:180px;height:5px;border-radius:5px;background:var(--glass);overflow:hidden;margin-top:12px}
+.ld i{display:block;height:100%;background:linear-gradient(90deg,#ec4899,#f472b6);animation:load 2.5s ease forwards}
 
-/* Instagram */
-.ig{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:30px;color:#fff;text-decoration:none;font-size:15px;font-weight:700;direction:ltr;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);box-shadow:0 4px 18px rgba(220,39,67,.45);transition:.2s;user-select:auto;-webkit-user-select:auto}
-.ig:active{transform:scale(.94)}
-.ig svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2}
-.ig svg circle.d{fill:#fff;stroke:none}
-.igw{text-align:center;margin:18px 0 6px}
-.igw small{display:block;font-size:11px;opacity:.5;margin-bottom:8px;letter-spacing:1px}
-
-/* Common UI */
-.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
-.top h1{margin:0;font-size:24px}
-.ib{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:20px;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center}
+/* Header like screenshot */
+.hdr{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 6px;margin-bottom:10px;
+  border-bottom:1px solid var(--card-border);
+}
+.hdr-left{display:flex;align-items:center;gap:8px}
+.hdr-center{text-align:center;flex:1;line-height:1.2}
+.hdr-center .brand{font-size:19px;font-weight:900;letter-spacing:.5px}
+.hdr-center .sub-txt{font-size:9.5px;letter-spacing:3px;opacity:.65;margin-top:2px}
+.hdr-right{display:flex;align-items:center;gap:8px}
+.avatar-btn{
+  width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;
+  background:linear-gradient(135deg,#f59e0b,#ec4899,#8b5cf6);
+  color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 18px rgba(236,72,153,.4);transition:.2s;
+}
+.avatar-btn:active{transform:scale(.92)}
+.ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--ib-border);background:var(--ib-bg);color:var(--txt);font-size:19px;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .ib:active{transform:scale(.92)}
-.sub{opacity:.7;font-size:13px;margin:0 0 12px}
+.sub{opacity:.75;font-size:13px;margin:0 0 12px;text-align:center}
+
+/* Drawer (Menu) */
+#drawerBg{
+  position:fixed;inset:0;background:var(--overlay);backdrop-filter:blur(5px);
+  z-index:80;opacity:0;pointer-events:none;transition:opacity .3s;
+}
+#drawerBg.show{opacity:1;pointer-events:auto}
+#drawer{
+  position:fixed;top:0;left:0;bottom:0;width:min(82vw,320px);
+  background:var(--modal-bg);border-left:1px solid var(--card-border);
+  z-index:90;padding:18px;display:flex;flex-direction:column;gap:12px;
+  transform:translateX(-105%);transition:transform .35s cubic-bezier(.22,1,.36,1);
+  box-shadow:12px 0 40px rgba(0,0,0,.4);overflow-y:auto;
+}
+#drawer.show{transform:translateX(0)}
+.dr-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.dr-head h3{margin:0;font-size:18px}
+.dr-item{
+  display:flex;align-items:center;gap:12px;padding:14px 14px;border-radius:16px;
+  background:var(--glass);border:1px solid var(--card-border);cursor:pointer;
+  font-weight:800;font-size:15px;color:var(--txt);transition:.2s;
+}
+.dr-item:hover{border-color:var(--accent);transform:translateX(4px)}
+.dr-item .ico{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;background:linear-gradient(135deg,var(--accent),#8b5cf6);color:#fff;flex-shrink:0}
+.dr-item.active{border-color:var(--accent);background:rgba(236,72,153,.15)}
+
+.dr-panel{display:none;flex-direction:column;gap:12px;animation:fadeIn .3s ease}
+.dr-panel.show{display:flex}
+
+/* About & Social inside drawer */
+.ab-box{background:var(--card-bg);border:1px solid var(--card-border);border-radius:18px;padding:16px;text-align:center}
+.ab-avatar{width:68px;height:68px;border-radius:50%;margin:0 auto 10px;background:linear-gradient(135deg,#f59e0b,#ec4899,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 0 22px rgba(236,72,153,.45)}
+.ab-box h2{margin:0 0 4px;font-size:20px}
+.ab-box .role{font-size:12px;opacity:.75;margin-bottom:10px}
+.ab-box p{font-size:13px;line-height:1.8;opacity:.9;margin:0;text-align:center}
+.soc-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 14px;border-radius:14px;text-decoration:none;color:#fff;
+  font-weight:800;font-size:14px;direction:ltr;transition:.2s;
+}
+.soc-btn:active{transform:scale(.96)}
+.soc-ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);box-shadow:0 6px 18px rgba(220,39,67,.35)}
+.soc-tg{background:linear-gradient(135deg,#229ED9,#0088cc);box-shadow:0 6px 18px rgba(34,158,217,.35)}
+.soc-btn svg{width:20px;height:20px;flex-shrink:0}
 
 /* Cards & Grids */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{position:relative;padding:14px 10px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-align:center;cursor:pointer;transition:.25s;overflow:hidden;animation:pop .5s both}
-.card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,var(--c),transparent 70%);opacity:.28}
+.card{position:relative;padding:14px 10px;border-radius:20px;background:var(--card-bg);border:1px solid var(--card-border);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-align:center;cursor:pointer;transition:.25s;overflow:hidden;animation:pop .5s both;color:var(--txt)}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,var(--c),transparent 70%);opacity:.25}
 .card:active{transform:scale(.95)}
-.card .ic{width:44px;height:44px;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:24px;border-radius:14px;background:linear-gradient(135deg,var(--c),rgba(255,255,255,.15));filter:drop-shadow(0 0 12px var(--c));position:relative}
+.card .ic{width:44px;height:44px;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:24px;border-radius:14px;background:linear-gradient(135deg,var(--c),rgba(255,255,255,.15));filter:drop-shadow(0 0 12px var(--c));position:relative;color:#fff}
 .card .ic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .card b{display:block;font-size:14px;margin:8px 0 4px;position:relative;line-height:1.3}
-.card small{display:block;font-size:10.5px;opacity:.7;min-height:26px;line-height:1.4;position:relative}
-.card .tagline{font-size:10px;opacity:.85;margin-top:6px;position:relative;padding:2px 6px;border-radius:6px;background:rgba(0,0,0,.25);display:inline-block}
+.card small{display:block;font-size:10.5px;opacity:.75;min-height:26px;line-height:1.4;position:relative}
+.card .tagline{font-size:10px;opacity:.9;margin-top:6px;position:relative;padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.25);display:inline-block}
+[data-theme="light"] .card .tagline{background:rgba(59,10,42,.07)}
 .card .done-badge{position:absolute;top:8px;left:8px;font-size:14px}
 
 /* Home Heroes */
-.hero{grid-column:1/-1;padding:20px;display:flex;align-items:center;gap:16px;text-align:right}
-.hero .ic{width:64px;height:64px;font-size:34px;margin:0;flex-shrink:0}
+.hero{grid-column:1/-1;padding:18px;display:flex;align-items:center;gap:16px;text-align:right}
+.hero .ic{width:60px;height:60px;font-size:32px;margin:0;flex-shrink:0}
 .hero .txt{flex:1}
-.hero b{font-size:18px;margin:0 0 4px}
-.hero small{font-size:12px;min-height:0}
-.hero .tagline{margin-top:8px;font-size:11px}
+.hero b{font-size:17px;margin:0 0 4px}
+.hero small{font-size:11.5px;min-height:0}
+.hero .tagline{margin-top:6px;font-size:10.5px}
 
 /* IQ Panel */
-.iqp{padding:14px;border-radius:22px;background:linear-gradient(135deg,rgba(124,92,255,.35),rgba(0,212,255,.2));border:1px solid rgba(255,255,255,.2);margin-bottom:14px;text-align:center}
+.iqp{padding:14px;border-radius:22px;background:var(--card-bg);border:1px solid var(--card-border);margin-bottom:14px;text-align:center}
 .iqp .n{font-size:42px;font-weight:900;line-height:1.1}
 .iqp .l{font-size:13px;opacity:.85}
-.gauge{height:9px;border-radius:9px;background:rgba(255,255,255,.15);margin:10px 0 6px;overflow:hidden}
+.gauge{height:9px;border-radius:9px;background:var(--glass);margin:10px 0 6px;overflow:hidden}
 .gauge i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff4d6d,#ffd43b,#51cf66);transition:width 1s;box-shadow:0 0 12px #ffd43b}
-.iqp small{font-size:10px;opacity:.55;display:block;margin-top:6px}
-.pg{height:6px;border-radius:6px;background:rgba(255,255,255,.15);margin-top:8px;overflow:hidden;position:relative}
+.iqp small{font-size:10px;opacity:.6;display:block;margin-top:6px}
+.pg{height:6px;border-radius:6px;background:var(--glass);margin-top:8px;overflow:hidden;position:relative}
 .pg i{display:block;height:100%;background:var(--c);box-shadow:0 0 8px var(--c);transition:width .8s}
 .card em{font-style:normal;font-size:11px;opacity:.8}
 
@@ -92,22 +178,22 @@ body::after{content:"";position:fixed;inset:0;background:radial-gradient(circle 
 #levels h2{margin:6px 0}
 #levels p{opacity:.75;margin:0 0 22px;font-size:14px}
 .lvg{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;width:100%;margin-bottom:24px}
-.lv{aspect-ratio:1;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:22px;font-weight:800}
+.lv{aspect-ratio:1;border-radius:16px;border:1px solid var(--ib-border);background:var(--ib-bg);color:var(--txt);font-size:22px;font-weight:800;cursor:pointer}
 .lv.done{background:rgba(81,207,102,.3);border-color:#51cf66}
-.lv.cur{background:var(--c);box-shadow:0 0 20px var(--c);animation:pulse 1.5s infinite}
+.lv.cur{background:var(--c);color:#fff;box-shadow:0 0 20px var(--c);animation:pulse 1.5s infinite}
 .lv.lock{opacity:.35}
-.btn{padding:14px 24px;border-radius:16px;border:0;color:#fff;font-size:18px;font-weight:800;font-family:inherit;background:linear-gradient(135deg,#7c5cff,#00a6ff);box-shadow:0 6px 22px rgba(124,92,255,.45);cursor:pointer;transition:.15s}
+.btn{padding:14px 24px;border-radius:16px;border:0;color:#fff;font-size:17px;font-weight:800;font-family:inherit;background:linear-gradient(135deg,#ec4899,#8b5cf6);box-shadow:0 6px 22px rgba(236,72,153,.4);cursor:pointer;transition:.15s}
 .btn:active{transform:scale(.95)}
-.btn.sec{background:rgba(255,255,255,.14);box-shadow:none}
-.btn.small{padding:10px 18px;font-size:15px}
+.btn.sec{background:var(--glass-strong);color:var(--txt);box-shadow:none;border:1px solid var(--card-border)}
+.btn.small{padding:10px 18px;font-size:14px}
 
 /* Play (Games) */
 #play{padding:12px 14px}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .bar .t{font-weight:800;font-size:16px;text-align:center;flex:1}
 .hud{display:flex;justify-content:space-between;font-size:14px;margin:10px 4px 8px;opacity:.9}
-#tbar{height:8px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden;visibility:hidden}
-#tfill{display:block;height:100%;width:100%;background:linear-gradient(90deg,#00d4ff,#7c5cff);border-radius:8px}
+#tbar{height:8px;border-radius:8px;background:var(--glass);overflow:hidden;visibility:hidden}
+#tfill{display:block;height:100%;width:100%;background:linear-gradient(90deg,#00d4ff,#ec4899);border-radius:8px}
 #tfill.low{background:linear-gradient(90deg,#ff4d6d,#ff922b)}
 #hint{text-align:center;min-height:44px;margin:10px 0 0;font-size:15px;opacity:.95;display:flex;align-items:center;justify-content:center}
 #stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;width:100%}
@@ -117,16 +203,16 @@ body::after{content:"";position:fixed;inset:0;background:radial-gradient(circle 
 .simon{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(86vw,360px)}
 .pad{aspect-ratio:1;border-radius:26px;border:0;background:var(--c);opacity:.4;transition:.15s}
 .pad.lit{opacity:1;transform:scale(1.06);box-shadow:0 0 45px var(--c),inset 0 0 25px #fff8}
-.big{font-size:clamp(34px,11vw,56px);font-weight:900;letter-spacing:4px;direction:ltr;text-shadow:0 0 25px #7c5cff;text-align:center;word-break:break-all;padding:0 10px}
-.pbar{width:min(80vw,320px);height:8px;background:rgba(255,255,255,.15);border-radius:8px;overflow:hidden}
+.big{font-size:clamp(34px,11vw,56px);font-weight:900;letter-spacing:4px;direction:ltr;text-shadow:0 0 25px #ec4899;text-align:center;word-break:break-all;padding:0 10px}
+.pbar{width:min(80vw,320px);height:8px;background:var(--glass);border-radius:8px;overflow:hidden}
 .pbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ffd43b,#ff4d6d)}
-.inp{width:min(80vw,320px);padding:16px;font-size:30px;text-align:center;border-radius:18px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;outline:none;direction:ltr;letter-spacing:4px;font-family:inherit}
-.inp:focus{border-color:#7c5cff;box-shadow:0 0 20px #7c5cff}
+.inp{width:min(80vw,320px);padding:16px;font-size:30px;text-align:center;border-radius:18px;border:2px solid var(--input-border);background:var(--input-bg);color:var(--txt);outline:none;direction:ltr;letter-spacing:4px;font-family:inherit}
+.inp:focus{border-color:var(--accent);box-shadow:0 0 20px rgba(236,72,153,.4)}
 .seq{direction:ltr;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:min(92vw,440px)}
-.sn{min-width:48px;padding:12px 8px;border-radius:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);font-size:22px;font-weight:800;text-align:center;animation:pop .4s both}
-.sn.q{background:linear-gradient(135deg,#7c5cff,#00d4ff);animation:pulse 1.2s infinite}
+.sn{min-width:48px;padding:12px 8px;border-radius:14px;background:var(--glass);border:1px solid var(--ib-border);font-size:22px;font-weight:800;text-align:center;animation:pop .4s both}
+.sn.q{background:linear-gradient(135deg,#ec4899,#8b5cf6);animation:pulse 1.2s infinite;color:#fff}
 #stage .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(90vw,420px)}
-#stage .opt{font-size:24px;direction:ltr}
+#stage .opt{font-size:24px;direction:ltr;color:#fff}
 #stage .opt.right{background:linear-gradient(135deg,#2fbf71,#51cf66)}
 .eq{font-size:clamp(32px,10vw,52px);font-weight:900;direction:ltr;unicode-bidi:isolate;text-align:center}
 .cgrid,.lg,.pgrid{display:grid;gap:8px;width:min(88vw,400px)}
@@ -136,20 +222,20 @@ body::after{content:"";position:fixed;inset:0;background:radial-gradient(circle 
 .cd .f{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s}
 .cd.open .f{transform:rotateY(180deg)}
 .cd .b,.cd .k{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-size:clamp(20px,7vw,34px)}
-.cd .b{background:linear-gradient(135deg,#6c5ce7,#a29bfe);box-shadow:inset 0 0 14px #fff4}
-.cd .k{background:rgba(255,255,255,.15);transform:rotateY(180deg);border:2px solid rgba(255,255,255,.3)}
+.cd .b{background:linear-gradient(135deg,#ec4899,#8b5cf6);box-shadow:inset 0 0 14px #fff4;color:#fff}
+.cd .k{background:var(--glass-strong);transform:rotateY(180deg);border:2px solid var(--ib-border)}
 .cd.ok .k{background:rgba(81,207,102,.4);border-color:#51cf66;box-shadow:0 0 16px #51cf66}
 .sword{font-size:clamp(46px,16vw,76px);font-weight:900;text-shadow:0 0 25px currentColor;animation:pop .3s}
 .cbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(92vw,420px)}
-.cbtns .btn{font-size:17px;padding:14px 6px;background:rgba(255,255,255,.14);box-shadow:none;border:1px solid rgba(255,255,255,.25)}
-.gt{aspect-ratio:1;border-radius:14px;border:0;background:#2a2f55;transition:.2s}
-.gt.lit{background:linear-gradient(135deg,#00d4ff,#7c5cff);box-shadow:0 0 24px #00d4ff}
+.cbtns .btn{font-size:17px;padding:14px 6px;background:var(--glass-strong);color:var(--txt);box-shadow:none;border:1px solid var(--ib-border)}
+.gt{aspect-ratio:1;border-radius:14px;border:0;background:var(--glass-strong);transition:.2s}
+.gt.lit{background:linear-gradient(135deg,#00d4ff,#ec4899);box-shadow:0 0 24px #00d4ff}
 .gt.right{background:linear-gradient(135deg,#2fbf71,#51cf66);box-shadow:0 0 18px #51cf66}
 .gt.wrong{background:#ff4d6d;box-shadow:0 0 18px #ff4d6d}
-.em{aspect-ratio:1;border-radius:18px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);font-size:clamp(28px,9vw,42px);transition:.2s;animation:pop .4s both}
+.em{aspect-ratio:1;border-radius:18px;border:1px solid var(--ib-border);background:var(--glass);font-size:clamp(28px,9vw,42px);transition:.2s;animation:pop .4s both}
 .em.good{background:rgba(81,207,102,.4);box-shadow:0 0 20px #51cf66}
 .em.bad{background:rgba(255,77,109,.45)}
-.lc{aspect-ratio:1;border-radius:14px;border:0;background:#2a2f55;transition:.2s}
+.lc{aspect-ratio:1;border-radius:14px;border:0;background:var(--glass-strong);transition:.2s}
 .lc.on{background:radial-gradient(circle,#fff6a8,#ffd43b);box-shadow:0 0 24px #ffd43b}
 
 /* Quiz & Test Result */
@@ -157,105 +243,134 @@ body::after{content:"";position:fixed;inset:0;background:radial-gradient(circle 
 .qbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .qbar .t{font-weight:800;font-size:16px;text-align:center;flex:1}
 .qhud{display:flex;justify-content:space-between;font-size:13px;margin:6px 4px 8px;opacity:.9}
-#qprog{height:8px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:12px}
-#qfill{display:block;height:100%;width:0%;background:linear-gradient(90deg,#00d4ff,#7c5cff);border-radius:8px;transition:width .35s}
+#qprog{height:8px;border-radius:8px;background:var(--glass);overflow:hidden;margin-bottom:12px}
+#qfill{display:block;height:100%;width:0%;background:linear-gradient(90deg,#00d4ff,#ec4899);border-radius:8px;transition:width .35s}
 .qsub{text-align:center;font-size:12.5px;opacity:.75;line-height:1.6;margin-bottom:12px}
-.qcat{display:inline-block;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:8px;background:rgba(124,92,255,.25);color:#fff;border:1px solid rgba(255,255,255,.2);margin-bottom:10px}
+.qcat{display:inline-block;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:8px;background:rgba(236,72,153,.2);color:var(--txt);border:1px solid var(--ib-border);margin-bottom:10px}
 .qtext{font-size:17px;font-weight:800;line-height:1.75;margin-bottom:16px;min-height:56px;animation:fadeIn .35s ease}
 #quiz .opts{display:flex;flex-direction:column;gap:11px}
-#quiz .opt{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.05));border:1.5px solid rgba(255,255,255,.18);border-radius:16px;padding:15px 16px;text-align:right;font-size:15px;font-weight:700;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:.2s;font-family:inherit;backdrop-filter:blur(6px);animation:pop .35s both}
-#quiz .opt:hover{border-color:var(--c,#7c5cff);transform:translateX(-4px);box-shadow:0 6px 20px -6px var(--c,#7c5cff)}
+#quiz .opt{position:relative;background:var(--card-bg);border:1.5px solid var(--card-border);border-radius:16px;padding:15px 16px;text-align:right;font-size:15px;font-weight:700;color:var(--txt);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:.2s;font-family:inherit;backdrop-filter:blur(6px);animation:pop .35s both}
+#quiz .opt:hover{border-color:var(--c,#ec4899);transform:translateX(-4px);box-shadow:0 6px 20px -6px var(--c,#ec4899)}
 #quiz .opt:active{transform:scale(.98)}
-#quiz .opt .dot{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.5);flex-shrink:0;transition:.2s}
-#quiz .opt:hover .dot{border-color:#fff;background:var(--c,#7c5cff)}
+#quiz .opt .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--ib-border);flex-shrink:0;transition:.2s}
+#quiz .opt:hover .dot{border-color:var(--c,#ec4899);background:var(--c,#ec4899)}
 
 #test-result{padding:16px;align-items:center}
-.rcard{width:100%;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.18);border-radius:26px;padding:20px;text-align:center;backdrop-filter:blur(10px);animation:pop .5s}
+.rcard{width:100%;background:var(--card-bg);border:1px solid var(--card-border);border-radius:26px;padding:20px;text-align:center;backdrop-filter:blur(10px);animation:pop .5s}
 .score-wrap{position:relative;width:150px;height:150px;margin:6px auto 14px}
 .score-wrap svg{transform:rotate(-90deg)}
 .score-wrap circle{fill:none;stroke-width:10;stroke-linecap:round}
-.score-bg{stroke:rgba(255,255,255,.15)}
+.score-bg{stroke:var(--glass-strong)}
 .score-fill{transition:stroke-dashoffset 1s ease}
 .score-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .score-num{font-size:2.2rem;font-weight:900;line-height:1}
 .score-max{font-size:.75rem;opacity:.7;margin-top:2px}
 .rtitle{font-size:1.25rem;font-weight:900;margin-bottom:12px;line-height:1.5}
-.rdesc{font-size:.92rem;line-height:1.85;text-align:right;background:rgba(0,0,0,.25);padding:14px;border-radius:14px;border-right:5px solid var(--c,#7c5cff);margin-bottom:16px}
+.rdesc{font-size:.92rem;line-height:1.85;text-align:right;background:var(--glass);padding:14px;border-radius:14px;border-right:5px solid var(--c,#ec4899);margin-bottom:16px}
 .test-subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:16px}
-.subbox{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:10px;border-radius:12px;font-size:.74rem;opacity:.9;display:flex;flex-direction:column;gap:3px}
-.subbox strong{font-size:.95rem;color:#fff}
+.subbox{background:var(--glass);border:1px solid var(--card-border);padding:10px;border-radius:12px;font-size:.74rem;opacity:.9;display:flex;flex-direction:column;gap:3px}
+.subbox strong{font-size:.95rem;color:var(--txt)}
 .actions{display:flex;gap:10px;margin-bottom:14px}
 .actions .btn{flex:1;font-size:15px;padding:13px 20px}
 @media(max-width:480px){.actions{flex-direction:column}}
-.refs{background:rgba(0,0,0,.25);border:1px dashed rgba(255,255,255,.2);border-radius:14px;padding:14px;text-align:right;font-size:.78rem;opacity:.85;line-height:1.7;width:100%}
-.refs h4{margin:0 0 6px;font-size:.86rem;color:#fff}
+.refs{background:var(--glass);border:1px dashed var(--card-border);border-radius:14px;padding:14px;text-align:right;font-size:.78rem;opacity:.85;line-height:1.7;width:100%}
+.refs h4{margin:0 0 6px;font-size:.86rem;color:var(--txt)}
 .refs p{margin:0 0 6px}
 .refs ul{padding-right:18px;margin:6px 0 0}
 .refs li{margin-bottom:6px}
-.refs a{color:#8ab4ff;text-decoration:none;font-weight:700;word-break:break-all}
+.refs a{color:var(--accent);text-decoration:none;font-weight:700;word-break:break-all}
 .refs a:hover{text-decoration:underline}
 
 /* Modal */
-#modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(5,7,25,.72);backdrop-filter:blur(6px)}
+#modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:var(--overlay);backdrop-filter:blur(6px)}
 #modal.show{display:flex}
-.mbox{width:min(86vw,380px);padding:26px;border-radius:26px;text-align:center;background:linear-gradient(160deg,#25235a,#141638);border:1px solid rgba(255,255,255,.2);box-shadow:0 20px 60px #000a;animation:pop .4s}
+.mbox{width:min(86vw,380px);padding:26px;border-radius:26px;text-align:center;background:var(--modal-bg);border:1px solid var(--card-border);box-shadow:0 20px 60px #000a;animation:pop .4s}
 .mbox h2{margin:0 0 8px;font-size:24px}
 .mbox p{margin:0 0 18px;opacity:.85;line-height:1.7}
 #mb{display:flex;flex-direction:column;gap:10px}
+
+/* Breathing Section (4-7-8) */
+#breath{align-items:center;text-align:center}
+#breath .top{width:100%}
+#breath .top h1{font-size:20px}
+.br-box{width:100%;max-width:400px;padding:8px;border-radius:26px;background:var(--card-bg);border:1px solid var(--card-border);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);flex-shrink:0}
+.br-box svg{display:block;width:100%;height:auto;max-height:48vh;overflow:visible}
+.br-side{stroke:var(--br-line);stroke-width:3;stroke-linecap:round}
+.br-done{stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 6px currentColor)}
+.br-lbl{fill:var(--txt);font-size:13px;font-weight:800;font-family:inherit;direction:rtl}
+#brBall{fill:#fff;stroke:var(--txt);stroke-width:1.5;filter:drop-shadow(0 0 10px var(--br)) drop-shadow(0 0 18px var(--br))}
+#brMouthAir{filter:drop-shadow(0 0 8px #00d4ff)}
+#brPhase{font-size:26px;font-weight:900;margin-top:14px}
+#brNum{font-size:52px;font-weight:900;line-height:1.2;color:var(--br);text-shadow:0 0 22px var(--br);min-height:62px}
+#brTip{font-size:14px;opacity:.75;min-height:22px}
+#brRound{font-size:12px;opacity:.6;margin:6px 0 10px;min-height:18px}
+#brGo{min-width:200px;flex-shrink:0}
+.br-note{font-size:11px;opacity:.6;line-height:1.7;margin:12px 0 0}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#10b981;color:#fff;padding:11px 20px;border-radius:14px;font-weight:800;font-size:14px;box-shadow:0 10px 26px rgba(16,185,129,.45);z-index:99;transition:transform .35s ease;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
 <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
 <canvas id="fx"></canvas>
+<div id="toast" class="toast">✓</div>
 
 <div id="app">
   <!-- Splash -->
   <section class="screen active" id="splash">
     <div class="logo">🧠</div>
     <h1 class="grad">پلاتفۆرما زیرەکی و دەروونی</h1>
-    <div style="opacity:.7">٧ پشکنینێن دەروونی • ١٠ یاریێن زیرەکی و IQ</div>
-    <div class="by">دروستکرن ژ لایێ<b class="grad">عمران عمر</b></div>
-    <a class="ig" href="https://www.instagram.com/omran0mer?evlk=MTdwY3JkZ2MwbGJwdQ%3D%3D&utm_source=qr" target="_blank" rel="noopener" onclick="event.stopPropagation()">
-      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="d" cx="17.5" cy="6.5" r="1.2"/></svg>
-      omran0mer
-    </a>
     <div class="ld"><i></i></div>
   </section>
 
   <!-- Home -->
   <section class="screen" id="home">
-    <div class="top"><h1 class="grad">پلاتفۆرما زیرەکی و دەروونی</h1><button class="ib sndBtn">🔊</button></div>
+    <div class="hdr">
+      <div class="hdr-left">
+        <button class="ib" id="menuBtn" title="پتر">☰</button>
+      </div>
+      <div class="hdr-center">
+        <div class="brand grad">زیرەکی و دەروونی</div>
+        <div class="sub-txt">MIND &amp; IQ</div>
+      </div>
+      <div class="hdr-right">
+        <button class="ib sndBtn" title="دەنگ">🔊</button>
+      </div>
+    </div>
     <p class="sub">بەشەکێ هەلبژێرە و دەست پێ بکە</p>
     <div class="grid">
-      <div class="card hero" data-act="tests" style="--c:#7c5cff">
+      <div class="card hero" data-act="tests" style="--c:#8b5cf6">
         <div class="ic">🧠</div>
         <div class="txt">
           <b>پشکنینێن دەروونی</b>
-          <small>٧ پێوەرێن زانستی: PTSD، OCD، فشار، ڕاستگۆیی، حەسویدی، دلەڕاوکێیا جڤاکی، خۆپەرستی</small>
-          <div class="tagline">٧ تاقیکرن • زانستی</div>
+          <small>پێوەرێن زانستی: PTSD، OCD، فشار، ڕاستگۆیی، حەسویدی، دلەڕاوکێیا جڤاکی، خۆپەرستی</small>
+          <div class="tagline">پێوەرێن زانستی</div>
         </div>
       </div>
-      <div class="card hero" data-act="games" style="--c:#00d4ff">
+      <div class="card hero" data-act="games" style="--c:#ec4899">
         <div class="ic">🎮</div>
         <div class="txt">
           <b>یاریێن زیرەکیێ و IQ</b>
-          <small>١٠ یاری و ١٠ ئاست بۆ تاقیکرنا هزر، بیرهاتن و خێراییێ</small>
-          <div class="tagline">١٠ یاری • ئاستێ IQ</div>
+          <small>یاری و ئاست بۆ تاقیکرنا هزر، بیرهاتن و خێراییێ</small>
+          <div class="tagline">هزر و IQ</div>
         </div>
       </div>
     </div>
-    <div class="igw">
-      <small>✦ بەشێن تایبەت ب هزر و دەروون ✦</small>
-      <a class="ig" href="https://www.instagram.com/omran0mer?evlk=MTdwY3JkZ2MwbGJwdQ%3D%3D&utm_source=qr" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="d" cx="17.5" cy="6.5" r="1.2"/></svg>
-        omran0mer
-      </a>
+    <div style="text-align:center;margin:18px 0 6px">
+      <small style="opacity:.55;font-size:11px;letter-spacing:1px">✦ دروستکرن ژ لایێ عمران عمر ✦</small>
+      <div style="margin-top:8px">
+        <a class="ig" href="https://www.instagram.com/omran0mer?knvt=MTdwY3JkZ2MwbGJwdQ%3D%3D&utm_source=qr" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:30px;color:#fff;text-decoration:none;font-size:14px;font-weight:700;direction:ltr;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);box-shadow:0 4px 18px rgba(220,39,67,.45)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff"/></svg>
+          omran0mer
+        </a>
+      </div>
     </div>
   </section>
 
   <!-- Tests Menu -->
   <section class="screen" id="tests-menu">
-    <div class="top"><button class="ib" id="tmBack">➜</button><h1 class="grad" style="font-size:20px">پشکنینێن دەروونی</h1><button class="ib sndBtn">🔊</button></div>
+    <div class="top"><button class="ib" id="tmBack">➜</button><h1 class="grad" style="font-size:20px;flex:1;text-align:center">پشکنینێن دەروونی</h1><button class="ib sndBtn">🔊</button></div>
     <p class="sub">تاقیکرنەکێ هەلبژێرە و ب شێوەیەکێ زانستی ئاستێ خوە ببینە</p>
     <div class="grid" id="testGrid"></div>
   </section>
@@ -305,7 +420,7 @@ body::after{content:"";position:fixed;inset:0;background:radial-gradient(circle 
 
   <!-- Games Menu -->
   <section class="screen" id="games-menu">
-    <div class="top"><button class="ib" id="gmBack">➜</button><h1 class="grad" style="font-size:20px">یاریێن زیرەکیێ و IQ</h1><button class="ib sndBtn">🔊</button></div>
+    <div class="top"><button class="ib" id="gmBack">➜</button><h1 class="grad" style="font-size:20px;flex:1;text-align:center">یاریێن زیرەکیێ و IQ</h1><button class="ib sndBtn">🔊</button></div>
     <p class="sub">یاریەکێ هەلبژێرە و هزرا خو تاقی بکە</p>
     <div class="iqp">
       <div class="l">ئاستێ زیرەکیا تە (مەزەندە)</div>
@@ -336,6 +451,76 @@ body::after{content:"";position:fixed;inset:0;background:radial-gradient(circle 
   </section>
 </div>
 
+<!-- Drawer (3 tabs: Mode, About, Contact/Social) -->
+<div id="drawerBg"></div>
+<aside id="drawer">
+  <div class="dr-head">
+    <h3 class="grad">پتر</h3>
+    <button class="ib" id="closeDrawer">✕</button>
+  </div>
+
+  <div class="dr-item active" data-tab="mode">
+    <span class="ico" id="drModeIcon">🌙</span>
+    <span id="drModeLabel">مۆد (ڕەش/ڕووناک)</span>
+  </div>
+
+  <div class="dr-item" data-tab="about">
+    <span class="ico">👤</span>
+    <span>دەربارەی مە</span>
+  </div>
+
+  <div class="dr-item" data-tab="social">
+    <span class="ico">📱</span>
+    <span>پەیوەندی (ئینستاگرام و تێلێگرام)</span>
+  </div>
+
+  <!-- Panel: Mode -->
+  <div class="dr-panel show" id="panel-mode">
+    <div class="ab-box">
+      <h2 class="grad">گوهۆڕینا مۆدی</h2>
+      <p>تو دشێی ناڤبەرا مۆدێ ڕەش (دارک) و مۆدێ ڕووناک (پەمبەی/کرێمی) هەلبژێری.</p>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <button class="btn" id="btnDark" style="flex:1;font-size:14px;padding:12px">🌙 ڕەش</button>
+        <button class="btn sec" id="btnLight" style="flex:1;font-size:14px;padding:12px">☀️ ڕووناک</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel: About -->
+  <div class="dr-panel" id="panel-about">
+    <div class="ab-box">
+      <div class="ab-avatar">👤</div>
+      <h2 class="grad">عمران عمر</h2>
+      <div class="role">دروستکار و پەرەپێدەرێ پلاتفۆرمێ</div>
+      <p>ئەڤ پلاتفۆرمە بو ئارامبوونا دەروونی، خۆناسینێ، و پەرەپێدانا هزر و زیرەکیێ هاتیە چێکرن. هەر پرسیار، پێشنیار، یان ڕەخنەیەکا تە هەبیت، ب خۆشحاڵی گوهداریێ دکەم.</p>
+    </div>
+    <div class="ab-box">
+      <div class="ab-avatar">👤</div>
+      <h2 class="grad">دیمەن جمعە</h2>
+      <div class="role">ئەنداما تیما پلاتفۆرمێ</div>
+      <p>ئارمانجا مە ئەوە هەر کەسەک جهەکێ ئارام ببینیت، خوە باشتر بناسیت و هزرا خوە ب پێش بێخیت. ئەگەر تە بۆچوونەک یان هزرەکا نوی هەبیت بو باشترکرنا پلاتفۆرمێ، کەیفا مە دێ گەلەک پێ هێت.</p>
+    </div>
+  </div>
+
+  <!-- Panel: Social -->
+  <div class="dr-panel" id="panel-social">
+    <div class="ab-box">
+      <h2 class="grad">پەیوەندی</h2>
+      <p style="margin-bottom:12px">ل سەر ئینستاگرام و تێلێگرامێ من فۆڵۆ بکە:</p>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <a class="soc-btn soc-ig" href="https://www.instagram.com/omran0mer?knvt=MTdwY3JkZ2MwbGJwdQ%3D%3D&utm_source=qr" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff"/></svg>
+          omran0mer
+        </a>
+        <a class="soc-btn soc-tg" href="https://t.me/omran0b" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 4 3 11l6 2 2 6 4-5 5 2z"/></svg>
+          omran0b
+        </a>
+      </div>
+    </div>
+  </div>
+</aside>
+
 <div id="modal"><div class="mbox"><h2 id="mt"></h2><p id="mx"></p><div id="mb"></div></div></div>
 
 <script>
@@ -345,11 +530,27 @@ const rnd=n=>Math.floor(Math.random()*n),ri=(a,b)=>a+rnd(b-a+1),pick=a=>a[rnd(a.
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ═══════ State ═══════ */
-let S={best:{},tests:{},sound:true};
-try{const r=JSON.parse(localStorage.getItem('omran_hub_v1'));if(r)S=Object.assign(S,r)}catch(e){}
-const persist=()=>{try{localStorage.setItem('omran_hub_v1',JSON.stringify(S))}catch(e){}};
+let S={best:{},tests:{},sound:true,theme:'dark'};
+try{const r=JSON.parse(localStorage.getItem('omran_hub_v3'));if(r)S=Object.assign(S,r)}catch(e){}
+const persist=()=>{try{localStorage.setItem('omran_hub_v3',JSON.stringify(S))}catch(e){}};
 
-/* ═══════ Sound ═══════ */
+/* Theme */
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme',S.theme==='light'?'light':'dark');
+  const drI=$('#drModeIcon'),drL=$('#drModeLabel');
+  if(drI)drI.textContent=S.theme==='light'?'☀️':'🌙';
+  if(drL)drL.textContent=S.theme==='light'?'مۆد: ڕووناک':'مۆد: ڕەش';
+  document.querySelector('meta[name="theme-color"]').setAttribute('content',S.theme==='light'?'#fdf2f8':'#0a0e27');
+}
+applyTheme();
+
+let toastTk=0;
+function showToast(msg){
+  const t=$('#toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTk);toastTk=setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+/* Sound */
 let AC;
 function tone(f,d=.15,type='sine',v=.14){
   if(!S.sound)return;
@@ -366,7 +567,7 @@ const SFX={
   click:()=>tone(500,.05,'square',.04)
 };
 
-/* ═══════ Confetti ═══════ */
+/* Confetti */
 const cv=$('#fx'),cx=cv.getContext('2d');let parts=[],raf=0;
 function rs(){cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize',rs);rs();
 function confetti(n=120,x=innerWidth/2,y=innerHeight/2){
@@ -384,6 +585,32 @@ function loop(){
 
 function show(id){$$('.screen').forEach(s=>s.classList.toggle('active',s.id===id))}
 function updSoundBtns(){$$('.sndBtn').forEach(b=>b.textContent=S.sound?'🔊':'🔇')}
+
+/* Drawer Logic */
+function openDrawer(){ $('#drawerBg').classList.add('show'); $('#drawer').classList.add('show'); }
+function closeDrawer(){ $('#drawerBg').classList.remove('show'); $('#drawer').classList.remove('show'); }
+$('#menuBtn').onclick=()=>{SFX.click();openDrawer()};
+$('#closeDrawer').onclick=()=>{SFX.click();closeDrawer()};
+$('#drawerBg').onclick=closeDrawer;
+
+function switchTab(tab){
+  $$('.dr-item').forEach(i=>i.classList.toggle('active',i.dataset.tab===tab));
+  $$('.dr-panel').forEach(p=>p.classList.toggle('show',p.id==='panel-'+tab));
+}
+$$('.dr-item').forEach(item=>{
+  item.onclick=()=>{
+    SFX.click();
+    const tab=item.dataset.tab;
+    if(tab==='mode'){
+      // toggle directly or show panel
+      switchTab('mode');
+    }else{
+      switchTab(tab);
+    }
+  };
+});
+$('#btnDark').onclick=()=>{S.theme='dark';persist();applyTheme();SFX.click();showToast('✓ مۆدێ ڕەش چالاک بوو')};
+$('#btnLight').onclick=()=>{S.theme='light';persist();applyTheme();SFX.click();showToast('✓ مۆدێ ڕووناک چالاک بوو')};
 
 /* ═════════════════════════════════════════
    PART A: PSYCHOLOGICAL TESTS
@@ -426,12 +653,7 @@ ptsd:{
   qTitle:"پشکنینا شپرزەیا پشتی زەبرێ دەروونی (PTSD)",
   qSub:"د هەیڤا دەربازبووی دا، چەند تە ژ ڤان نیشانان بێزار کری؟",
   max:80,
-  subs:{
-    c1:{name:"ڤەگەڕیانا بیرەوەریان",max:20},
-    c2:{name:"خۆڤەدزین",max:8},
-    c3:{name:"گۆڕانکاری د هزر و هەستان",max:28},
-    c4:{name:"زێدەهشیاری و هەڵچوون",max:24}
-  },
+  subs:{c1:{name:"ڤەگەڕیانا بیرەوەریان",max:20},c2:{name:"خۆڤەدزین",max:8},c3:{name:"گۆڕانکاری د هزر و هەستان",max:28},c4:{name:"زێدەهشیاری و هەڵچوون",max:24}},
   qs:[
     {s:"c1",c:"B: ڤەگەڕیانا بیرەوەریان",q:"١. هاتنا بیرەوەری، هزر یان وێنەیێن ب ئێش یێن وێ ڕوودانێ؟",o:std},
     {s:"c1",c:"B: ڤەگەڕیانا بیرەوەریان",q:"٢. دیتنا خەونێن ب ترس یێن دووبارەکری؟",o:std},
@@ -462,7 +684,6 @@ ptsd:{
   },
   refs:`<h4>📚 ژێدەرێن فەرمی:</h4><ul><li><strong>National Center for PTSD (VA):</strong> PCL-5 — 20 items, cut-off 31-33<br><a href="https://www.ptsd.va.gov/professional/assessment/adult-sr/ptsd-checklist.asp" target="_blank">🔗 ماڵپەڕێ فەرمی</a></li><li><strong>APA DSM-5-TR:</strong><br><a href="https://www.psychiatry.org/patients-families/ptsd/what-is-ptsd" target="_blank">🔗 APA</a></li></ul>`
 },
-
 /* 2. OCD */
 ocd:{
   c:"#6366f1",icon:`<svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/><path d="M21 3v6h-6"/></svg>`,
@@ -473,10 +694,7 @@ ocd:{
   qTitle:"پشکنینا وەسواسێ قەهری (OCD)",
   qSub:"ئەڤ ١٠ پرسیار ب شێوەیەکێ فەرمی ئاستێ OCD دپیڤینن.",
   max:40,
-  subs:{
-    obs:{name:"هزرێن وەسواسی",max:20},
-    comp:{name:"ڕەفتارێن قەهری",max:20}
-  },
+  subs:{obs:{name:"هزرێن وەسواسی",max:20},comp:{name:"ڕەفتارێن قەهری",max:20}},
   qs:[
     {s:"obs",c:"هزرێن وەسواسی",q:"١. چەند وەختێ تە یێ ڕۆژانە ب هزرێن وەسواسی ڤە دچیت؟",o:[{text:"نەخێر",score:0},{text:"کێمتر ژ ١ کاتژمێر",score:1},{text:"١-٣ کاتژمێر",score:2},{text:"٣-٨ کاتژمێر",score:3},{text:"پتر ژ ٨ کاتژمێر",score:4}]},
     {s:"obs",c:"هزرێن وەسواسی",q:"٢. چەند کارتێکرن ل سەر ژیانا تە یا جڤاکی/کاری هەیە؟",o:[{text:"نەخێر",score:0},{text:"کێم",score:1},{text:"ناڤنجی",score:2},{text:"زۆر",score:3},{text:"زێدە و نەچاری",score:4}]},
@@ -497,7 +715,6 @@ ocd:{
   },
   refs:`<h4>📚 ژێدەرێن فەرمی:</h4><ul><li><strong>Y-BOCS Severity:</strong> non-clinical 0-14, mild 15-21, moderate 22-34, severe 35-50<br><a href="https://iocdf.org/about-ocd/" target="_blank">🔗 IOCDF</a></li></ul>`
 },
-
 /* 3. Stress */
 stress:{
   c:"#d97706",icon:`<svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>`,
@@ -508,10 +725,7 @@ stress:{
   qTitle:"پشکنینا ئاستێ فشارا دەروونی",
   qSub:"د هەیڤا دەربازبووی دا، چەند جاران ڤان هەستان هەبوونە؟",
   max:40,
-  subs:{
-    s1:{name:"فشارا هزری",max:20},
-    s2:{name:"نیشانێن جەستەیی",max:20}
-  },
+  subs:{s1:{name:"فشارا هزری",max:20},s2:{name:"نیشانێن جەستەیی",max:20}},
   qs:[
     {s:"s1",c:"فشارا هزری",q:"١. چەند جاران هەست ب نەئارامی کریە ژ بەر تشتەکێ نەچاڤەڕێ؟",o:pss},
     {s:"s1",c:"فشارا هزری",q:"٢. چەند جاران هەست کریە کو نەشێی تشتێن گرنگ کۆنتڕۆڵ بکەی؟",o:pss},
@@ -533,7 +747,6 @@ stress:{
   },
   refs:`<h4>📚 ژێدەرێن فەرمی:</h4><ul><li><strong>PSS-10 Scoring:</strong> 0-7 much lower, 8-11 slightly lower, 12-15 average, 16-20 slightly higher, >20 much higher<br><a href="https://www.das.nh.gov/wellness/Docs/Percieved%20Stress%20Scale.pdf" target="_blank">🔗 پێوەرێ فەرمی</a></li></ul>`
 },
-
 /* 4. Honesty */
 honesty:{
   c:"#0284c7",icon:`<svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>`,
@@ -544,11 +757,7 @@ honesty:{
   qTitle:"تاقیکرنا ڕاستگۆیی و ئەمانەت",
   qSub:"ب شێوەیەکێ ڕاستگۆیانە بەرسڤا ڤان ١٥ پرسیاران بدە.",
   max:60,
-  subs:{
-    d1:{name:"ڕاستگۆییا جڤاکی",max:20},
-    d2:{name:"بەرپرسیارەتی",max:20},
-    d3:{name:"ڕاستگۆیی ل گەل خوە",max:20}
-  },
+  subs:{d1:{name:"ڕاستگۆییا جڤاکی",max:20},d2:{name:"بەرپرسیارەتی",max:20},d3:{name:"ڕاستگۆیی ل گەل خوە",max:20}},
   qs:[
     {s:"d1",c:"ڕاستگۆییا جڤاکی",q:"١. ئەگەر هەڤالەکێ تە جلوبەرگەکێ نوو کرە بەرخوە و لێ نەهاتبوو، دێ چ بێژیێ؟",o:[{text:"دێ بێژمێ زۆر یێ جانە",score:2},{text:"دێ ب شێوازەکێ نەرم ڕاستیێ بێژمێ",score:4},{text:"دێ بابەتی گوهۆڕم",score:3},{text:"دێ مەدحێن زێدە لێ کەم",score:1}]},
     {s:"d1",c:"ڕاستگۆییا جڤاکی",q:"٢. چەند جاران پەنایێ دبەیە بەر «درەوێن سپی»؟",o:[{text:"هەردەم ڕاستیێ هەلدبژێرم",score:4},{text:"ب دەگمەن",score:3},{text:"هندەک جاران",score:2},{text:"گەلەک جاران",score:1}]},
@@ -575,7 +784,6 @@ honesty:{
   },
   refs:`<h4>📚 ژێدەر:</h4><ul><li><strong>HEXACO-PI-R:</strong> Honesty-Humility<br><a href="https://hexaco.org/scaledescriptions" target="_blank">🔗 ماڵپەڕێ فەرمی</a></li></ul>`
 },
-
 /* 5. Jealousy */
 jealousy:{
   c:"#d946ef",icon:`<svg viewBox="0 0 24 24"><path d="M12 21s-7-4.35-7-10a7 7 0 0 1 14 0c0 5.65-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg>`,
@@ -586,9 +794,7 @@ jealousy:{
   qTitle:"پشکنینا حەسویدی و غیرەتێ (بۆ ژنان)",
   qSub:"د هەیڤا بۆری دا، تە چەند جاران ئەڤ هەستە هەبووینە؟",
   max:34,
-  subs:{
-    main:{name:"حەسویدی و غیرەت",max:34}
-  },
+  subs:{main:{name:"حەسویدی و غیرەت",max:34}},
   qs:[
     {s:"main",c:"حەسویدی و غیرەت",q:"١. ئەز باوەر دکەم کو زەحمەتە ژن و مێر «تنێ هەڤال» بن.",o:jOpts},
     {s:"main",c:"حەسویدی و غیرەت",q:"٢. من دەربارەی پەیوەندیێن بەرێ پرسیار ژ شەریکێ خوە کریە.",o:jOpts},
@@ -615,7 +821,6 @@ jealousy:{
   },
   refs:`<h4>📚 ژێدەر:</h4><ul><li><strong>عەرەب ثێراپی — تاقیکرنا غیرەتێ بۆ ژنان:</strong><br><a href="https://arabtherapy.com/ar/tools/jealousy-female" target="_blank">🔗 ماڵپەڕێ تاقیکرنێ</a></li></ul>`
 },
-
 /* 6. Social Anxiety */
 socialAnxiety:{
   c:"#0ea5e9",icon:`<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5 5"/></svg>`,
@@ -626,9 +831,7 @@ socialAnxiety:{
   qTitle:"پشکنینا دلەڕاوکێیا جڤاکی",
   qSub:"د شەش هەیڤێن بۆری دا، تە چەند جاران ئەڤ تشتە هەست پێ کرینە؟",
   max:40,
-  subs:{
-    main:{name:"دلەڕاوکێیا جڤاکی",max:40}
-  },
+  subs:{main:{name:"دلەڕاوکێیا جڤاکی",max:40}},
   qs:[
     {s:"main",c:"دلەڕاوکێیا جڤاکی",q:"١. دەمێ ئەز دگەل مرۆڤێن نەناس دئاخڤم، ترس یان دلەڕاوکێیەکا زۆر هەست پێ دکەم.",o:socOpts},
     {s:"main",c:"دلەڕاوکێیا جڤاکی",q:"٢. ئەز دترسم کو خەلک من هەلسەنگینن یان ڕەخنێ ل من بگرن.",o:socOpts},
@@ -648,7 +851,6 @@ socialAnxiety:{
   },
   refs:`<h4>📚 ژێدەر:</h4><p>پرسیار ل سەر بنەمایێ نیشانێن ڤان ژێدەران هاتینە نڤیسین. سنوورێن خالان بتنێ بۆ ڕێنماییێ نە و ب شێوەیەکێ زانستی نەهاتینە پشتڕاستکرن.</p><ul><li><a href="https://www.nimh.nih.gov/health/publications/social-anxiety-disorder-more-than-just-shyness" target="_blank">🔗 NIMH — Social Anxiety Disorder</a></li><li><a href="https://www.nhs.uk/mental-health/conditions/social-anxiety/" target="_blank">🔗 NHS — Social Anxiety</a></li><li><a href="https://www.nice.org.uk/guidance/cg159/ifp/chapter/Assessment-and-diagnosis-for-adults" target="_blank">🔗 NICE CG159 — Assessment</a></li></ul>`
 },
-
 /* 7. Selfishness */
 selfish:{
   c:"#f59e0b",icon:`<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>`,
@@ -659,9 +861,7 @@ selfish:{
   qTitle:"پشکنینا خۆپەرستیێ",
   qSub:"بەرسڤا نێزیکترین بۆ ڕەفتارا خوە هەلبژێرە.",
   max:30,
-  subs:{
-    main:{name:"خۆپەرستی",max:30}
-  },
+  subs:{main:{name:"خۆپەرستی",max:30}},
   qs:[
     {s:"main",c:"خۆپەرستی",q:"١. دەمێ تو دگەل شەریکێ خوە دەمێ خوە بۆری دکەی، کێ بڕیارێ ددەت تو چ بکەن؟",o:[{text:"ئەز هەردەم",score:3},{text:"زۆربەی جاران ئەز",score:2},{text:"ئەم دگەل ئێک بڕیارێ ددەین",score:1},{text:"ئەز بڕیارێ ددەمە شەریکێ خوە",score:0}]},
     {s:"main",c:"خۆپەرستی",q:"٢. هەڤالێن تە یێن نێزیک دڤێن بچنە جهەکێ یێ تە حەز ژێ نەکری. تو چ دکەی؟",o:[{text:"هەول ددەم هەمییان قایل بکەم کو ل دویڤ من بێن",score:3},{text:"هەول ددەم جهەکێ دی ب بژێرن",score:2},{text:"دچم، بەلێ ب نەحەزی",score:1},{text:"دچم و هەول ددەم چێژێ ژێ وەرگرم",score:0}]},
@@ -675,9 +875,9 @@ selfish:{
     {s:"main",c:"خۆپەرستی",q:"١٠. کارمەندەکێ نوی هاریکاریێ ژ تە دڤێت چونکی بەرپرسێ کاری ئاماژە پێ کریە. تو چ دکەی؟",o:[{text:"ڕەتدکەم",score:3},{text:"ب نەحەزی و ب گازندە",score:2},{text:"ب نەحەزی هاریکاریێ ددەم",score:1},{text:"ب گەرمی هاریکاریێ ددەم",score:0}]}
   ],
   eval(s){
-    if(s<=10)return{c:"var(--green)",t:"ئاستێ کێم (٠-١٠)",d:"تو ب گشتی گرنگیێ ب دیتنا کەسێن دی ددەی و د ڕەفتارا خوە دا هەڤسەنگی هەیە."};
-    if(s<=20)return{c:"var(--yellow)",t:"ئاستێ ناڤنجی (١١-٢٠)",d:"هندەک جاران تو ب دەستپێشخەری بۆ خوە دکەی و هندەک جاران بۆ کەسێن دی. هەول بدە هەڤسەنگیێ د ناڤبەرا خوە و کەسێن دی دا بپارێزی."};
-    return{c:"var(--red)",t:"ئاستێ بلند (٢١-٣٠)",d:"بەرسڤێن تە نیشان ددەن کو تو گەلەک جاران بەرژەوەندیا خوە دکەیە پێش. باشترە گوهدارییا کەسێن دی بکەی و بەرچاڤ بگریێ کا ڕەفتارا تە چ کارتێکرنێ ل پەیوەندیان دکەت."};
+    if(s<=10)return{c:"#10b981",t:"ئاستێ کێم (٠-١٠)",d:"تو ب گشتی گرنگیێ ب دیتنا کەسێن دی ددەی و د ڕەفتارا خوە دا هەڤسەنگی هەیە."};
+    if(s<=20)return{c:"#f59e0b",t:"ئاستێ ناڤنجی (١١-٢٠)",d:"هندەک جاران تو ب دەستپێشخەری بۆ خوە دکەی و هندەک جاران بۆ کەسێن دی. هەول بدە هەڤسەنگیێ د ناڤبەرا خوە و کەسێن دی دا بپارێزی."};
+    return{c:"#e11d48",t:"ئاستێ بلند (٢١-٣٠)",d:"بەرسڤێن تە نیشان ددەن کو تو گەلەک جاران بەرژەوەندیا خوە دکەیە پێش. باشترە گوهدارییا کەسێن دی بکەی و بەرچاڤ بگریێ کا ڕەفتارا تە چ کارتێکرنێ ل پەیوەندیان دکەت."};
   },
   refs:`<h4>📚 ژێدەر:</h4><ul><li><a href="https://www.webteb.com/testyourself/%D9%87%D9%84-%D8%A7%D9%86%D8%AA-%D8%B4%D8%AE%D8%B5-%D8%A7%D9%86%D8%A7%D9%86%D9%8A-%D9%88%D9%85%D9%87%D8%AA%D9%85-%D8%A8%D9%86%D9%81%D8%B3%D9%83-%D9%81%D9%82%D8%B7" target="_blank">🔗 ویب تێب — هل أنت شخص أناني؟</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6206910" target="_blank">🔗 ICD-11 — Application of the ICD-11 classification of personality disorders (Bach &amp; First, 2018)</a></li><li><a href="https://psychiatryonline.org/doi/10.1176/appi.ajp.2014.14060723" target="_blank">🔗 DSM-5 — Narcissistic Personality Disorder: Diagnostic and Clinical Challenges (Am J Psychiatry)</a></li></ul>`
 }
@@ -1003,16 +1203,175 @@ const GAMES=[
 }}
 ];
 
-/* ═══════ Navigation ═══════ */
-function renderHome(){
-  updSoundBtns();
+/* ═════════════════════════════════════════
+   PART C: BREATHING (4-7-8) — 3 ROUNDS, NO DOTS
+   ═════════════════════════════════════════ */
+(()=>{
+const card=document.createElement('div');
+card.className='card hero';
+card.style.setProperty('--c','#10b981');
+card.innerHTML=`<div class="ic">🌬️</div><div class="txt"><b>بهێنڤەدان و هەنەسەدان</b><small>ڕاهێنانەکا هەناسەدانێ بو ئارامبوونێ و کێمکرنا فشارێ</small><div class="tagline">دەنگ • ئارامی</div></div>`;
+$('#home .grid').appendChild(card);
+
+const V={b:[180,285],l:[40,45],r:[320,45]};
+const PH=[
+  {n:'هەناسێ وەرگرە',tip:'ب ڕێکا دفنێ',d:4,a:V.b,z:V.l,c:'#00d4ff'},
+  {n:'هەناسێ بگرە',tip:'ب نەرمی هەناسێ بگرە',d:7,a:V.l,z:V.r,c:'#b197fc'},
+  {n:'هەناسێ بەردە',tip:'ژ دەفیدا بەردە، نە ژ دفنێ',d:8,a:V.r,z:V.b,c:'#ff7eb3'}
+];
+const ROUNDS=3;
+
+const side=(p,i)=>`<line class="br-side" x1="${p.a[0]}" y1="${p.a[1]}" x2="${p.z[0]}" y2="${p.z[1]}"/><line class="br-done" id="brL${i}" x1="${p.a[0]}" y1="${p.a[1]}" x2="${p.a[0]}" y2="${p.a[1]}" stroke="${p.c}" style="color:${p.c};opacity:0"/>`;
+const NOSE='M180 78 C170 78 167 90 166 105 C164 130 158 140 150 150 C137 162 140 182 156 183 C163 184 168 180 171 183 C175 190 185 190 189 183 C192 180 197 184 204 183 C220 182 223 162 210 150 C202 140 196 130 194 105 C193 90 190 78 180 78 Z';
+const MOUTH='M161 202 Q180 217 199 202 Q180 209 161 202 Z';
+
+const sec=document.createElement('section');
+sec.className='screen';sec.id='breath';
+sec.style.setProperty('--br','#00d4ff');
+sec.innerHTML=`
+<div class="top"><button class="ib" id="brBack">➜</button><h1 class="grad" style="flex:1;text-align:center;font-size:20px">بهێنڤەدان و هەنەسەدان</h1><button class="ib sndBtn" id="brSnd">🔊</button></div>
+<p class="sub">هەناسەدانا ٤-٧-٨ — دگەل دەنگی و تۆپێ هەناسێ بدە</p>
+<div class="br-box"><svg viewBox="0 0 360 310">
+  <defs><clipPath id="brClip"><path d="${NOSE}"/></clipPath></defs>
+  ${PH.map(side).join('')}
+  <path d="${NOSE}" fill="#f1c3a3"/>
+  <rect id="brAir" x="130" y="192" width="100" height="0" fill="#4dc3ff" opacity=".85" clip-path="url(#brClip)"/>
+  <path d="${NOSE}" fill="none" stroke="#fff" stroke-width="2.5"/>
+  <ellipse cx="161" cy="175" rx="8" ry="3.5" fill="#4a1420"/><ellipse cx="199" cy="175" rx="8" ry="3.5" fill="#4a1420"/>
+  <path d="${MOUTH}" fill="#4a1420" stroke="#fff" stroke-width="1.5"/>
+  <g id="brMouthAir" opacity="0">
+    <path d="M166 210 Q152 224 144 242" stroke="#4dc3ff" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M180 215 Q180 232 180 252" stroke="#4dc3ff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M194 210 Q208 224 216 242" stroke="#4dc3ff" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+  <text class="br-lbl" x="180" y="26" text-anchor="middle">بگرە ٧ چرکە</text>
+  <text class="br-lbl" text-anchor="middle" transform="translate(88 178) rotate(59.7)">وەرگرە ٤ چرکە</text>
+  <text class="br-lbl" text-anchor="middle" transform="translate(272 178) rotate(-59.7)">بەردە ٨ چرکە</text>
+  <circle id="brBall" cx="180" cy="285" r="10"/>
+</svg></div>
+<div id="brPhase"></div>
+<div id="brNum"></div>
+<div id="brTip"></div>
+<div id="brRound"></div>
+<button class="btn" id="brGo"></button>
+<p class="br-note">ئەگەر سەرێ تە گێژ بوو، ڕاوەستە و ب ئاسایی هەناسێ بدە.<br>ئەڤە شوینا چارەسەریا پزیشکی ناگریت.</p>`;
+$('#app').appendChild(sec);
+
+let ctx,out;
+function startAudio(){
+  try{
+    ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();
+    ctx.resume();
+    out=ctx.createGain();out.gain.value=S.sound?1:0;out.connect(ctx.destination);
+  }catch(e){out=null}
 }
+function stopAudio(){if(out){out.disconnect();out=null}}
+function note(f,start,len,vol,fade){
+  const o=ctx.createOscillator(),g=ctx.createGain();
+  o.frequency.value=f;
+  g.gain.setValueAtTime(0,start);
+  g.gain.linearRampToValueAtTime(vol,start+fade);
+  g.gain.setValueAtTime(vol,start+len-fade);
+  g.gain.linearRampToValueAtTime(0,start+len);
+  o.connect(g);g.connect(out);o.start(start);o.stop(start+len);
+}
+function wind(start,len,from,to){
+  const buf=ctx.createBuffer(1,ctx.sampleRate*len,ctx.sampleRate),data=buf.getChannelData(0);
+  for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+  const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+  s.buffer=buf;f.type='bandpass';f.Q.value=1;
+  f.frequency.setValueAtTime(from,start);
+  f.frequency.linearRampToValueAtTime(to,start+len);
+  g.gain.setValueAtTime(0,start);
+  g.gain.linearRampToValueAtTime(.12,start+len*.25);
+  g.gain.linearRampToValueAtTime(0,start+len);
+  s.connect(f);f.connect(g);g.connect(out);s.start(start);
+}
+function phaseSound(i){
+  if(!out)return;
+  const t=ctx.currentTime,d=PH[i].d;
+  if(i===1){
+    for(let k=0;k<d;k++){note(480,t+k,.85,.1,.12);note(900,t+k,.85,.025,.12)}
+  }else{
+    note(90,t,d,.1,.4);note(480,t,d,.08,.4);
+    wind(t,d,i?1500:700,i?800:2600);
+  }
+}
+
+let raf=0,t0=0,last=-1,running=false;
+const TOTAL=PH.reduce((s,p)=>s+p.d,0);
+const ku=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const pos=(p,k)=>[p.a[0]+(p.z[0]-p.a[0])*k,p.a[1]+(p.z[1]-p.a[1])*k];
+function draw(i,k){
+  const p=PH[i],[x,y]=pos(p,k);
+  $('#brBall').setAttribute('cx',x);$('#brBall').setAttribute('cy',y);
+  PH.forEach((q,j)=>{
+    const l=$('#brL'+j),v=j<i?1:j===i?k:0,e=pos(q,v);
+    l.setAttribute('x2',e[0]);l.setAttribute('y2',e[1]);l.style.opacity=v?1:0;
+  });
+  const fill=i===0?k:i===1?1:1-k, h=114*fill;
+  $('#brAir').setAttribute('y',192-h);$('#brAir').setAttribute('height',h);
+  const ma=$('#brMouthAir');
+  if(i===2){
+    ma.style.opacity=k;
+    ma.setAttribute('transform',`translate(180 206) scale(${0.75+k*0.55}) translate(-180 -206)`);
+  }else{
+    ma.style.opacity=0;
+  }
+}
+function frame(now){
+  if(!running)return;
+  const el=(now-t0)/1000, round=Math.floor(el/TOTAL);
+  if(round>=ROUNDS)return finish();
+  let t=el%TOTAL,i=0;
+  while(t>=PH[i].d){t-=PH[i].d;i++}
+  const key=round*3+i,p=PH[i];
+  if(key!==last){
+    last=key;sec.style.setProperty('--br',p.c);
+    $('#brPhase').textContent=p.n;$('#brTip').textContent=p.tip;
+    $('#brRound').textContent=`خولا ${ku(round+1)} ژ ${ku(ROUNDS)}`;
+    phaseSound(i);
+  }
+  $('#brNum').textContent=ku(Math.ceil(p.d-t));
+  draw(i,t/p.d);
+  raf=requestAnimationFrame(frame);
+}
+function reset(){
+  running=false;cancelAnimationFrame(raf);stopAudio();last=-1;
+  sec.style.setProperty('--br','#00d4ff');
+  draw(0,0);
+  $('#brPhase').textContent='ئامادەی؟';$('#brNum').textContent='';
+  $('#brTip').textContent='ب ڕحەتی ڕوینە و دەست پێ بکە';$('#brRound').textContent='';
+  $('#brGo').textContent='▶ دەست پێ بکە';
+}
+function finish(){
+  reset();
+  $('#brPhase').textContent='دەستخوش! 🌿';
+  $('#brTip').textContent='تە هەمی خول ب دووماهی ئینان';
+  SFX.win();confetti(80);
+}
+$('#brGo').onclick=()=>{
+  if(running){reset();return}
+  reset();running=true;startAudio();
+  $('#brGo').textContent='⏹ ڕاوەستینە';
+  t0=performance.now();raf=requestAnimationFrame(frame);
+};
+card.onclick=e=>{e.stopPropagation();SFX.click();reset();updSoundBtns();show('breath')};
+$('#brBack').onclick=()=>{SFX.click();reset();show('home')};
+$('#brSnd').onclick=()=>{S.sound=!S.sound;persist();updSoundBtns();if(out)out.gain.value=S.sound?1:0;SFX.click()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)reset()});
+reset();
+updSoundBtns();
+})();
+
+/* ═══════ Navigation ═══════ */
+function renderHome(){updSoundBtns()}
 $('#home').onclick=e=>{
   const c=e.target.closest('.hero');
   if(c){
     SFX.click();
     if(c.dataset.act==='tests'){renderTestsMenu();show('tests-menu')}
-    else{renderGamesMenu();show('games-menu')}
+    else if(c.dataset.act==='games'){renderGamesMenu();show('games-menu')}
   }
 };
 $('#tmBack').onclick=()=>{SFX.click();show('home')};
@@ -1021,12 +1380,14 @@ $$('.sndBtn').forEach(b=>b.onclick=()=>{S.sound=!S.sound;persist();updSoundBtns(
 
 const goHome=()=>{if($('#splash').classList.contains('active')){renderHome();show('home')}};
 $('#splash').onclick=goHome;
-setTimeout(goHome,3800);
+setTimeout(goHome,3000);
 
 /* Init */
 renderHome();
 renderTestsMenu();
 renderGamesMenu();
+applyTheme();
+updSoundBtns();
 </script>
 </body>
 </html>
